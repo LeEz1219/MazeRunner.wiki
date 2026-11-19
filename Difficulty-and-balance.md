@@ -68,4 +68,4 @@ Fresh seeds 1201–1400 were run separately. The square maps pooled to 382/400 L
 | holdout | 31 × 31 | 5 | High | 89/200 | 110 | 1 | 44.5% [37.8, 51.4] |
 | setup-holdout | 21 × 31 | 5 | Medium | 146/200 | 54 | 0 | 73.0% [66.5, 78.7] |
 
-Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/results/calibration.json)
+Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/results/calibration.json)

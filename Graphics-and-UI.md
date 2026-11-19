@@ -31,7 +31,7 @@ One pixel is 0.044 cells wide, giving a sprite a nominal 0.88-cell width. Sprite
 | 8 | Evil eye | `EVIL_EYE_SPRITE` | Yes |
 | 9 | Mushroom | `MUSHROOM_SPRITE` | No |
 
-![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/screenshots/monsters.png)
+![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/monsters.png)
 
 The arranged gallery places every appearance where it can be inspected; it is not a naturally generated gameplay encounter. The render test also removes each monster in turn and checks that its absence changes visible pixels, helping detect hidden or missing variants.
 

@@ -17,9 +17,9 @@ Guidance is a weighted shortest-path field from the exit, computed with Dial's b
 
 For a step from v into u, the candidate cost is `1 + entry_penalty(u) + distance[u]`. Relaxation stores the successor u that achieved this value. Simply choosing the neighbor with the lowest remaining distance can hide the cost of entering that neighbor and draw a route through a monster. The overlay follows the stored chain all the way to the exit. An occupied route or the fallback for a disconnected weighted field is amber. With zero monsters a downhill terrain step is sufficient. Tactical decisions may wait, retreat or take another branch.
 
-![Medium HUD showing relief and a 21×25 radio footprint at 4.2 seconds](https://raw.githubusercontent.com/LeEz1219/MazeRunner/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/screenshots/hud.png)
+![Medium HUD showing relief and a 21×25 radio footprint at 4.2 seconds](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/hud.png)
 
-The HUD is a real 21-row × 31-column Medium game, seed 7, with five monsters. At the first relief tick the run shows 50 steps, three hunters and three radio reports. The map and counter use the same simulation state as the director trace. [Terminal record](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/results/director-relief.log)
+The HUD is a real 21-row × 31-column Medium game, seed 7, with five monsters. At the first relief tick the run shows 50 steps, three hunters and three radio reports. The map and counter use the same simulation state as the director trace. [Terminal record](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/results/director-relief.log)
 
 ### Tactical forecast and beam search
 

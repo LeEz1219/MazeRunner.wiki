@@ -4,7 +4,7 @@
 
 A footstep and a radio report can originate on the same move. A monster within acoustic reach can hunt. A distant monster gets an approximate sector to investigate, even across the map. Standing still stops new movement reports and lets existing evidence expire. The director can still widen remembered clues when the solver is confined.
 
-![Director in relief at 4.2 seconds](https://raw.githubusercontent.com/LeEz1219/MazeRunner/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/screenshots/hud.png)
+![Director in relief at 4.2 seconds](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/hud.png)
 
 ## Overwatch/director intensity control
 
@@ -24,4 +24,4 @@ Recovery requires that confinement end, the minimum hold elapse and the recovery
 | 26,600 ms | New confinement episode | Radio area returns to 21×25 |
 | 31,400 ms | Escape | 462 successful automatic moves |
 
-A wider clue can give the player time to get past a choke. The outcome depends on where monsters are and which walkable targets they choose. [Complete event trace](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/results/director-relief.log)
+A wider clue can give the player time to get past a choke. The outcome depends on where monsters are and which walkable targets they choose. [Complete event trace](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/results/director-relief.log)

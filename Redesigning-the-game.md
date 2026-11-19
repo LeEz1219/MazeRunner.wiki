@@ -14,20 +14,20 @@ For UI rearrangement, change rectangles in `UiState::widgets` and matching descr
 
 | Desired edit | Primary source location | Related constraints |
 |---|---|---|
-| Knight or exit drawing | [L2054](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2054), [L2186](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2186) | 20 rows × 20 symbols; shared palette |
-| Ten monster drawings | [L2066](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2066) onward | Keep registry pointers and stable IDs |
-| Registry names/hover flags | [L2205](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2205) | Hover is cosmetic; registry size must cover max count |
-| Sprite validation | [L2226](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2226) | Add new palette symbols here as well as color mapping |
-| Wall style | [L2261](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2261) | Static upload, exposed faces, large-map policy |
-| Sprite and eye colors | [L2305](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2305) | Global effect across all art using a symbol |
-| World sprite size/anchor | [L2330](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2330) | Camera-facing construction and wall occlusion |
-| Camera fit/tilt/zoom | [L2362](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2362) | Projection and sprite orientation must agree |
-| Route colors/thickness | [L2393](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2393) | Preserve monster-free/amber semantics |
-| Widget rectangles and labels | [L2485](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2485) | Shared hit testing and keyboard order |
-| Font shapes | [L2610](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2610) | Seven rows, five bits; text metrics elsewhere |
-| Menu palette and layout | [L2809](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2809) | Labels, panels, and widgets need coordinated spacing |
-| HUD text and counters | [L2897](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l2897) | Keep start prompt and counters clear of the HUD buttons |
-| Difficulty balance | [L0112](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md#l0112) | Re-run the calibration script after any change |
+| Knight or exit drawing | [L2054](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2054), [L2186](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2186) | 20 rows × 20 symbols; shared palette |
+| Ten monster drawings | [L2066](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2066) onward | Keep registry pointers and stable IDs |
+| Registry names/hover flags | [L2205](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2205) | Hover is cosmetic; registry size must cover max count |
+| Sprite validation | [L2226](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2226) | Add new palette symbols here as well as color mapping |
+| Wall style | [L2261](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2261) | Static upload, exposed faces, large-map policy |
+| Sprite and eye colors | [L2305](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2305) | Global effect across all art using a symbol |
+| World sprite size/anchor | [L2330](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2330) | Camera-facing construction and wall occlusion |
+| Camera fit/tilt/zoom | [L2362](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2362) | Projection and sprite orientation must agree |
+| Route colors/thickness | [L2393](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2393) | Preserve monster-free/amber semantics |
+| Widget rectangles and labels | [L2485](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2485) | Shared hit testing and keyboard order |
+| Font shapes | [L2610](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2610) | Seven rows, five bits; text metrics elsewhere |
+| Menu palette and layout | [L2809](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2809) | Labels, panels, and widgets need coordinated spacing |
+| HUD text and counters | [L2897](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l2897) | Keep start prompt and counters clear of the HUD buttons |
+| Difficulty balance | [L0112](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md#l0112) | Re-run the calibration script after any change |
 
 ## Redesign path B: external texture sprites and richer animation
 

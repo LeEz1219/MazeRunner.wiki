@@ -4,7 +4,7 @@ Guide the pixel knight through a maze of raised gray walls while roaming monster
 
 **New to the game?** Start with [[Playing your first maze|Playing-your-first-maze]]. If you downloaded the source, [[Building the game|Building-the-game]] has copyable commands for Ubuntu, Apple Silicon and Windows CMD.
 
-![MazeRunner gameplay](https://raw.githubusercontent.com/LeEz1219/MazeRunner/b73842a26759c888d9919c48f04be167cca99ad2/artifacts/screenshots/game.png)
+![MazeRunner gameplay](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/game.png)
 
 ## Explore the wiki
 
@@ -28,4 +28,4 @@ The director can broadcast a coarse search area to monsters beyond hearing range
 
 Ubuntu built the graphical game and simulator and passed 13 CTest cases. A second Linux run passed 32 validation commands. Across the 2,400 five-monster calibration games, escape rates were 93.9% Low, 67.0% Medium and 34.1% High. The full data set contains 4,740 games across calibration, preset, default and holdout configurations. The developer kit includes 18 screenshots. Native macOS and Windows runs are unverified for this release.
 
-[Download the developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/b73842a26759c888d9919c48f04be167cca99ad2/dist/MazeRunner-V5.4.3a-Documentation-and-Validation.zip) · [Annotated source](https://github.com/LeEz1219/MazeRunner/blob/b73842a26759c888d9919c48f04be167cca99ad2/01-Source-Line-by-Line.md) · [Published CI run](https://github.com/LeEz1219/MazeRunner/actions/runs/44218672309)
+[Download the developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/dist/MazeRunner-V5.4.3a-Documentation-and-Validation.zip) · [Annotated source](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md) · [Published CI run](https://github.com/LeEz1219/MazeRunner/actions/runs/44444571310)
