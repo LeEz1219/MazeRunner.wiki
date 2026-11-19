@@ -1,8 +1,8 @@
 # Auto-solver, backtracking and the route overlay
 
-[[MazeRunner V5.4.3b wiki|Home]]
+[[MazeRunner V5.4.3c wiki|Home]]
 
-The solver forecasts monster positions and scan pauses. The pack follows sector clues and its own observations. For the monster’s side of the same encounter, see [[Monster AI|Monster-AI]].
+The solver forecasts intent and separately bounds physical reach. A High hunter that has spent its notice beat can close four cells in 447 ms. For the pursuer’s side of this encounter, see [[Monster AI|Monster-AI]].
 
 ## Automatic player AI
 
@@ -19,15 +19,15 @@ Guidance is a weighted shortest-path field from the exit, computed with Dial's b
 
 For a step from v into u, the candidate cost is `1 + entry_penalty(u) + distance[u]`. Relaxation stores the successor u that achieved this value. Simply choosing the neighbor with the lowest remaining distance can hide the cost of entering that neighbor and draw a route through a monster. The overlay follows the stored chain all the way to the exit. An occupied route or the fallback for a disconnected weighted field is amber. With zero monsters a downhill terrain step is sufficient. Tactical decisions may wait, retreat or take another branch.
 
-![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/screenshots/hud.png)
+![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/hud.png)
 
-The HUD capture shows the default five-monster setup on seed 8 at 8.800 seconds, during a physical withdrawal. [Terminal trace](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/results/director-relief.log)
+The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace in section 5 uses seed 26. [HUD capture](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/results/director-relief.log)
 
 ### Tactical forecast and beam search
 
 The planner normally looks ahead 12 actions (480 ms). It extends to **18 actions** when the nearest monster is 10–36 corridor steps away, close enough to shape the route but beyond the default window's view. It retains at most 64 candidates at each depth and considers five actions per expansion: stay or move to one of four neighbors. The forecast copies current monster positions, targets, states, deadlines, and reservation behavior, and projects scheduled movement within the horizon. It also applies the game's sight rule: an unalerted or charging monster that can see the player's current cell is predicted to charge it. It also projects junction pauses and eligible direct sightings using copies of the actors. These speculative inspections leave the real monsters’ memories untouched. Future random target choices and new clues are outside the forecast. Predictions are therefore useful estimates rather than perfect future knowledge.
 
-An earliest-arrival estimate combines the remaining delay until a monster's next move with bounded corridor distance at that profile's movement period. The conservative first action rejects cells that may be reached within the next action interval, with special exit handling. Predicted collisions and near approaches influence later search layers. Dead-end gate analysis also discourages entering a branch that a nearby threat could seal.
+For a positive corridor distance d, the physical arrival bound is the remaining time to the first move plus (d − 1) times the fastest permitted step. The periods are 210/148/107 ms on Low/Medium/High. A High sound-hunter that has already noticed a stationary player four tiles away reaches them in 447 ms. Its action-by-action forecast still uses the gait actually predicted at each deadline. Dead-end gates and risk scoring use the physical bound.
 
 The score combines movement/action cost with danger, recent repetitions, decaying visit heat, and the chosen guidance. A wait adds 0.35; reversing toward the prior node adds 0.8; danger is weighted by 2.0 in accumulated cost. Threatened deep dead ends and low-degree endpoints receive extra penalties. Deduplication retains the better candidate for a cell at a given depth. An available goal candidate is preserved before beam truncation. If no goal is reached within the horizon, the search retains a feasible deepest frontier. With no monsters, the code bypasses tactical search and follows the exact terrain shortest-path gradient.
 

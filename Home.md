@@ -1,10 +1,10 @@
-# MazeRunner V5.4.3b
+# MazeRunner V5.4.3c
 
 Guide the pixel knight through a maze of raised gray walls while roaming monsters listen for your footsteps. Press **G** to watch the automatic player plan an escape. Its highlighted route reaches the exit, but it can pause or backtrack as monsters move.
 
 **New to the game?** Start with [[Playing your first maze|Playing-your-first-maze]]. If you downloaded the source, [[Building the game|Building-the-game]] has copyable commands for Ubuntu, Apple Silicon and Windows CMD.
 
-![MazeRunner gameplay](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/screenshots/game.png)
+![MazeRunner gameplay](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/game.png)
 
 ## Explore the wiki
 
@@ -20,16 +20,16 @@ Guide the pixel knight through a maze of raised gray walls while roaming monster
 - [[Headless simulation, tests and reproduction|Headless-and-validation]]
 - [[Screenshot gallery and troubleshooting|Screenshots-and-troubleshooting]]
 
-## What changed in V5.4.3b?
+## What changed in V5.4.3c?
 
-When a clue comes in, one investigator leads the search. Other monsters cover the perimeter or intercept at a chokepoint. When the trail goes cold, the lead can pause at a junction and check an unexplored arm. Repeated local observations can teach an individual monster to check alcoves, anticipate a heading, ambush a loop junction or double back.
+On Medium and High the first radio report still follows the first eligible movement. Early broadcasts are spaced farther apart, then accelerate up to the halfway point of the best route progress reached. On High, first-hand sight can turn a sound hunt into a faster charge. The monster checks again from the last-seen corner. [[Director|Director]] · [[High sight and charge|Monster-AI]]
 
-The Director builds menace as pressure rises. At 76 it opens a quiet interval, releases guards and requests a physical withdrawal. Footsteps and collisions stay live. To watch an example, run the default five-monster Medium setup with seed 8 and press G. Look for BACKSTAGE at 8.600 s. [[Encounter timeline|Director]]
+The pack shares lessons across its members. Dead-end checks require a failed local inspection. A junction ambush needs a continuous heard return compatible with a real circuit. The auto-solver now budgets for a hunter’s fastest legal gait when deciding if a corridor is safe. [[Pack lessons|Monster-AI]] · [[Automatic player|Auto-solver]]
 
 ## Release evidence
 
-Across the five-monster 21×21 and 31×31 calibration maps, 739/800 Low, 526/800 Medium, and 290/800 High games escaped (92.38%, 65.75%, and 36.25%). On 400 fresh games per difficulty, the counts were 373, 251, and 158. The full benchmark covers 4,740 games, including the rectangular default and ten-monster presets. [[All map sizes and confidence intervals|Difficulty-and-balance]]
+The 4,740 seeded runs include 800 calibration games per difficulty. Low escaped 740 times (92.50%), Medium 529 (66.13%) and High 271 (33.88%). The independent square-map holdout counts were 376, 261 and 143 escapes in 400 games per difficulty. [[All map sizes and intervals|Difficulty-and-balance]]
 
-Ubuntu built the graphical game and simulator and passed all 13 CTest cases. The direct Linux runner passed all 32 checks, including offscreen rendering, input callbacks and sanitizers. The 18 reference images include the setup version label and the HUD during withdrawal. The platform guide includes native macOS and Windows build instructions. Native runs on those platforms are still unverified.
+The direct Linux runner passed all 32 checks, including sanitizers and both EGL suites. Ubuntu built the desktop and headless executables and passed all 13 CTest cases. The reference HUD shows seed 8 at 12.400 seconds during a physical retreat. [[Reproduction and fixtures|Headless-and-validation]]
 
-[Download the developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/dist/MazeRunner-V5.4.3b-Documentation-and-Validation.zip) · [Annotated source](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md) · [Ubuntu CTest record](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/results/cmake/validation.json)
+[Developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cd9ca537a0c08c793293b7ac67ea43e4c788a636/dist/MazeRunner-V5.4.3c-Documentation-and-Validation.zip) · [Function guide](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/01-Source-Line-by-Line.md) · [Ubuntu CTest record](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/results/cmake/validation.json)

@@ -1,6 +1,6 @@
 # Redesigning the artwork and interface
 
-[[MazeRunner V5.4.3b wiki|Home]]
+[[MazeRunner V5.4.3c wiki|Home]]
 
 ## Redesign path A: keep the single-file art pipeline
 
@@ -14,25 +14,25 @@ For UI rearrangement, change rectangles in `UiState::widgets` and matching descr
 
 | Desired edit | Primary source location | Related constraints |
 |---|---|---|
-| Knight or exit drawing | [L2416](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2416), [L2548](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2548) | 20 rows × 20 symbols; shared palette |
-| Ten monster drawings | [L2428](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2428) onward | Keep registry pointers and stable IDs |
-| Registry names/hover flags | [L2567](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2567) | Hover is cosmetic; registry size must cover max count |
-| Sprite validation | [L2588](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2588) | Add new palette symbols here as well as color mapping |
-| Wall style | [L2623](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2623) | Static upload, exposed faces, large-map policy |
-| Sprite and eye colors | [L2667](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2667) | Global effect across all art using a symbol |
-| World sprite size/anchor | [L2692](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2692) | Camera-facing construction and wall occlusion |
-| Camera fit/tilt/zoom | [L2724](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2724) | Projection and sprite orientation must agree |
-| Route colors/thickness | [L2755](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2755) | Preserve monster-free/amber semantics |
-| Widget rectangles and labels | [L2847](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2847) | Shared hit testing and keyboard order |
-| Font shapes | [L2972](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l2972) | Seven rows, five bits; text metrics elsewhere |
-| Menu palette and layout | [L3179](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l3179) | Labels, panels, and widgets need coordinated spacing |
-| HUD text and counters | [L3267](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l3267) | Keep start prompt and counters clear of the HUD buttons |
-| Junction scan diamond | [L3148](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l3148) | Keep its direction legible and let the scan deadline control visibility. |
-| Difficulty balance | [L0116](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md#l0116) | Re-run the calibration script after any change |
+| Knight or exit drawing | [Knight sprite](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2619), [Exit sprite](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2751) | 20 rows × 20 symbols; shared palette |
+| Ten monster drawings | [Monster sprites](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2631) onward | Keep registry pointers and stable IDs |
+| Registry names/hover flags | [Appearance registry](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2770) | Hover is cosmetic; registry size must cover max count |
+| Sprite validation | [Sprite validation](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2791) | Add new palette symbols here as well as color mapping |
+| Wall style | [Wall mesh](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2826) | Static upload, exposed faces, large-map policy |
+| Sprite and eye colors | [Palette](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2870) | Global effect across all art using a symbol |
+| World sprite size/anchor | [Sprite placement](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2895) | Camera-facing construction and wall occlusion |
+| Camera fit/tilt/zoom | [Projection](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2927) | Projection and sprite orientation must agree |
+| Route colors/thickness | [Route overlay](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2958) | Preserve monster-free/amber semantics |
+| Widget rectangles and labels | [Widgets](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3050) | Shared hit testing and keyboard order |
+| Font shapes | [Bitmap glyphs](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3175) | Seven rows, five bits; text metrics elsewhere |
+| Menu palette and layout | [UI geometry](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3389) | Labels, panels, and widgets need coordinated spacing |
+| HUD text and counters | [HUD](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3470) | Keep start prompt and counters clear of the HUD buttons |
+| Junction scan diamond | [World drawing](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3324) | Keep its direction legible and let the scan deadline control visibility. |
+| Difficulty balance | [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L131) | Re-run the calibration script after any change |
 
 ## Redesign path B: external texture sprites and richer animation
 
-An external sprite sheet would let a designer iterate in an image editor without rewriting C++ strings. This is a **proposed extension**, not a loader already present in V5.4.3b. A concrete initial asset contract could preserve 20×20 logical frames, transparent RGBA backgrounds, a documented foot pivot, and named clips for idle, walk, hunting, and searching. A separate manifest would map the ten stable appearance IDs to sheet regions and frame timings. Larger source art is also possible, but the logical world footprint must be chosen explicitly rather than inferred from image dimensions.
+An external sprite sheet would let a designer iterate in an image editor without rewriting C++ strings. This is a **proposed extension**, not a loader already present in V5.4.3c. A concrete initial asset contract could preserve 20×20 logical frames, transparent RGBA backgrounds, a documented foot pivot, and named clips for idle, walk, hunting, and searching. A separate manifest would map the ten stable appearance IDs to sheet regions and frame timings. Larger source art is also possible, but the logical world footprint must be chosen explicitly rather than inferred from image dimensions.
 
 Engineering work would include image decoding, texture lifetime ownership, UV coordinates in the vertex format, a texture sampler in the shader, atlas rectangles, and an asset-location policy. Nearest-neighbor sampling would preserve crisp pixel edges. Atlas gutters and careful UV boundaries would avoid neighboring-frame bleed. Transparent texels could be discarded for hard-edged pixel art while retaining depth writes; translucent effects would require an intentional blend/depth-order policy. Color-space handling should be consistent across images and vertex colors rather than relying on incidental driver defaults.
 

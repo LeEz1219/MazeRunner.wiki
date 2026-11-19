@@ -1,12 +1,12 @@
 # Build on Ubuntu, Apple Silicon or Windows CMD
 
-[[MazeRunner V5.4.3b wiki|Home]]
+[[MazeRunner V5.4.3c wiki|Home]]
 
 ## CMake build on all three platforms
 
-The repository includes [CMakeLists.txt](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/CMakeLists.txt). Use **CMake 3.20 or newer** and a C++17 compiler. CMake generates the build system, `cmake --build` compiles its targets, and CTest runs the registered checks. These commands are an alternative to the direct compiler instructions below, not an additional required compilation pass.
+The repository includes [CMakeLists.txt](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/CMakeLists.txt). Use **CMake 3.20 or newer** and a C++17 compiler. CMake generates the build system, `cmake --build` compiles its targets, and CTest runs the registered checks. These commands are an alternative to the direct compiler instructions below, not an additional required compilation pass.
 
-The supplied configuration builds `mazerunner` (graphical game), `maze-headless` (simulator), and `maze-regressions` (the portable gameplay/UI suite). On Linux, when `libEGL` and `libGL` are found, it also builds `maze-render-tests` and `maze-app-tests`, the real-OpenGL offscreen suites. Executables go under the selected build directory's `bin/`. The graphical executable is named `mazerunnerV5.4.3b` (from the full release label), with `.exe` appended on Windows. The other executable names match their target names. CMake keeps the numeric project version at 5.4.3 and appends the lowercase suffix in `MAZERUNNER_RELEASE`. This full label supplies `MAZERUNNER_VERSION` in the game, window title, logs and CLI help. The Windows game deliberately retains its console so state logs remain visible.
+The supplied configuration builds `mazerunner` (graphical game), `maze-headless` (simulator), and `maze-regressions` (the portable gameplay/UI suite). On Linux, when `libEGL` and `libGL` are found, it also builds `maze-render-tests` and `maze-app-tests`, the real-OpenGL offscreen suites. Executables go under the selected build directory's `bin/`. The graphical executable is named `mazerunnerV5.4.3c` (from the full release label), with `.exe` appended on Windows. The other executable names match their target names. CMake keeps the numeric project version at 5.4.3 and appends the lowercase suffix in `MAZERUNNER_RELEASE`. This full label supplies `MAZERUNNER_VERSION` in the game, window title, logs and CLI help. The Windows game deliberately retains its console so state logs remain visible.
 
 ### Ubuntu: configure, build, test, run
 
@@ -19,7 +19,7 @@ cmake --version
 cmake -S . -B build/cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build/cmake --parallel
 ctest --test-dir build/cmake --output-on-failure
-./build/cmake/bin/mazerunnerV5.4.3b --seed 42
+./build/cmake/bin/mazerunnerV5.4.3c --seed 42
 ```
 
 If CMake is older than 3.20, update it before configuring. The supplied file locates OpenGL and GLEW through imported targets. It first looks for GLFW's CMake package; if that is unavailable, it tries `pkg-config` metadata for GLFW 3.3 or later. Failure to find development dependencies is a configuration error, not a reason to use the test-only GL headers for the desktop build.
@@ -33,7 +33,7 @@ brew install cmake ninja glfw glew pkgconf
 cmake -S . -B build/cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_PREFIX_PATH="$(brew --prefix)"
 cmake --build build/cmake --parallel
 ctest --test-dir build/cmake --output-on-failure
-./build/cmake/bin/mazerunnerV5.4.3b --seed 42
+./build/cmake/bin/mazerunnerV5.4.3c --seed 42
 ```
 
 The prefix helps CMake locate the native Homebrew dependencies, and `arm64` avoids silently producing an Intel build. `OpenGL::GL` supplies the platform-specific framework linkage; do not add Linux's `-lGL` manually. This still produces a command-line executable using installed libraries, not a bundled or signed `.app`.
@@ -50,7 +50,7 @@ cd /d "%USERPROFILE%\Downloads\MazeRunner"
 cmake -S . -B build/cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64
 cmake --build build/cmake --parallel
 ctest --test-dir build/cmake --output-on-failure
-build\cmake\bin\mazerunnerV5.4.3b.exe --seed 42
+build\cmake\bin\mazerunnerV5.4.3c.exe --seed 42
 ```
 
 These are CMD commands, including the explicit Bash invocation for package management. Selecting `Ninja` and the UCRT64 compiler avoids accidentally combining Visual Studio/MSVC with MinGW libraries. Keep the UCRT64 `bin` directory on PATH while running so the matching GLFW, GLEW, and GCC runtime DLLs can be found. CMake does not automatically copy those DLLs into the output directory; the existing Windows DLL instructions still apply.
@@ -87,11 +87,11 @@ build\headless\bin\maze-headless.exe --simulate 33 33 5 42 60000 --difficulty me
 
 On Linux with EGL available, the repository registers **13 CTest tests**: one portable regression entry point, the `render-egl` and `app-egl` real-OpenGL suites, one CLI help check, and nine size/difficulty smoke cases. Without EGL (macOS, Windows, or Linux without the libraries) it registers 11. The EGL suites write their screenshots under the build directory, not into `artifacts/`. The separate Python validation runner still provides repeated smoke comparisons and sanitizers, which CTest does not run. To build only the desktop game, configure with `-DMAZERUNNER_BUILD_HEADLESS=OFF -DBUILD_TESTING=OFF` and retain graphics enabled.
 
-If you download only the `.cpp` and `CMakeLists.txt`, place them in the same folder. Missing regression sources are reported and skipped; the game/headless targets can still build. In the full repository, portable tests directly include `src/mazerunnerV5.4.3b.cpp`. Selecting a different `MAZERUNNER_SOURCE` therefore requires `-DBUILD_TESTING=OFF`; this prevents a misleading result where the tests exercise another source file. No source file is downloaded automatically.
+If you download only the `.cpp` and `CMakeLists.txt`, place them in the same folder. Missing regression sources are reported and skipped; the game/headless targets can still build. In the full repository, portable tests directly include `src/mazerunnerV5.4.3c.cpp`. Selecting a different `MAZERUNNER_SOURCE` therefore requires `-DBUILD_TESTING=OFF`; this prevents a misleading result where the tests exercise another source file. No source file is downloaded automatically.
 
 Use a fresh build directory when changing compiler, CPU architecture, or generator. A stale CMake cache can retain the previous toolchain/dependency paths. CMake's multi-configuration generators also accept `cmake --build build/cmake --config Release` and `ctest --test-dir build/cmake -C Release --output-on-failure`; the supported command recipes above use single-configuration Ninja. The file contains MSVC warning handling, but no native MSVC build was executed or established by this package.
 
-Ubuntu CI invokes `python3 scripts/run_cmake_validation.py --generator Ninja --jobs 2`. [Hosted run](https://github.com/LeEz1219/MazeRunner/actions/runs/44462877518) · [CMake results](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/results/cmake/validation.json)
+Ubuntu CI invokes `python3 scripts/run_cmake_validation.py --generator Ninja --jobs 2`. [Hosted run](https://github.com/LeEz1219/MazeRunner/actions/runs/44621893162) · [CMake results](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/results/cmake/validation.json)
 
 ## Ubuntu Linux: direct compiler build
 
@@ -125,7 +125,7 @@ cd "$HOME/Downloads/MazeRunner"
 mkdir -p build
 g++ --version
 pkg-config --modversion glfw3 glew
-sha256sum src/mazerunnerV5.4.3b.cpp
+sha256sum src/mazerunnerV5.4.3c.cpp
 ```
 
 Compare the hash with the value above. `pkg-config` should print versions for both libraries. If it cannot find `glfw3` or `glew`, resolve that installation issue before compiling.
@@ -133,7 +133,7 @@ Compare the hash with the value above. `pkg-config` should print versions for bo
 ### Step 3 — compile the desktop game
 
 ```bash
-g++ src/mazerunnerV5.4.3b.cpp -o build/mazerunnerV5.4.3b -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic $(pkg-config --cflags glfw3 glew) $(pkg-config --libs glfw3 glew) -lGL -pthread
+g++ src/mazerunnerV5.4.3c.cpp -o build/mazerunnerV5.4.3c -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic $(pkg-config --cflags glfw3 glew) $(pkg-config --libs glfw3 glew) -lGL -pthread
 ```
 
 The shell expands the two `pkg-config` expressions into this installation's include/link flags. Source/object inputs precede libraries so the linker can resolve references correctly. `-pthread` supports the asynchronous generation worker, the frame limiter, and the standard threading runtime. `-O2 -DNDEBUG` is a release-style configuration; it is not a difficulty setting. No `-march=native` is used, avoiding an unnecessary CPU-specific instruction requirement.
@@ -141,7 +141,7 @@ The shell expands the two `pkg-config` expressions into this installation's incl
 If package metadata is unavailable but the normal Ubuntu development packages are installed, the equivalent explicit-library command is:
 
 ```bash
-g++ src/mazerunnerV5.4.3b.cpp -o build/mazerunnerV5.4.3b -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -lglfw -lGLEW -lGL -pthread
+g++ src/mazerunnerV5.4.3c.cpp -o build/mazerunnerV5.4.3c -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -lglfw -lGLEW -lGL -pthread
 ```
 
 Use either command, not both as successive mandatory steps. Successful compilation normally returns to the prompt without output. The result is a Linux executable, not a Windows `.exe` or macOS application.
@@ -149,25 +149,25 @@ Use either command, not both as successive mandatory steps. Successful compilati
 ### Step 4 — launch and inspect
 
 ```bash
-./build/mazerunnerV5.4.3b
+./build/mazerunnerV5.4.3c
 ```
 
 Select difficulty, a preset or custom dimensions, and monster count. Start opens a loading screen, then the maze. Monsters stay still until your first move or until you press G; the HUD says "MOVE OR PRESS G TO START" until then. Hold a movement key to keep walking. Esc pauses and resumes but never quits; use Q or the QUIT button. For a repeatable initial maze and fixed-seed replays:
 
 ```bash
-./build/mazerunnerV5.4.3b --seed 42 --difficulty medium
+./build/mazerunnerV5.4.3c --seed 42 --difficulty medium
 ```
 
 `42` is simply an example seed, not a special balance parameter or a required value. The difficulty option preselects the card; the user can still change it in setup. To preserve detailed diagnostics while playing:
 
 ```bash
-./build/mazerunnerV5.4.3b --seed 42 --verbose 2>&1 | tee desktop-session.log
+./build/mazerunnerV5.4.3c --seed 42 --verbose 2>&1 | tee desktop-session.log
 ```
 
 `--quiet` suppresses normal state logs, while `--verbose` adds individual monster-step reports. Omit `--quiet` if you want to inspect pursuit and player state. To inspect shared-library resolution:
 
 ```bash
-ldd build/mazerunnerV5.4.3b
+ldd build/mazerunnerV5.4.3c
 ```
 
 Investigate any `not found` entry before debugging gameplay. Launching over SSH without a usable display is different from building successfully; use headless mode for simulation-only work in that environment.
@@ -222,14 +222,14 @@ Follow Homebrew's printed shell-profile instructions if you want its tools avail
 ```bash
 cd "$HOME/Downloads/MazeRunner"
 mkdir -p build
-shasum -a 256 src/mazerunnerV5.4.3b.cpp
-clang++ src/mazerunnerV5.4.3b.cpp -o build/mazerunnerV5.4.3b -std=c++17 -O2 -DNDEBUG -arch arm64 -Wall -Wextra -Wpedantic $(pkg-config --cflags glfw3 glew) $(pkg-config --libs glfw3 glew) -framework OpenGL -pthread
+shasum -a 256 src/mazerunnerV5.4.3c.cpp
+clang++ src/mazerunnerV5.4.3c.cpp -o build/mazerunnerV5.4.3c -std=c++17 -O2 -DNDEBUG -arch arm64 -Wall -Wextra -Wpedantic $(pkg-config --cflags glfw3 glew) $(pkg-config --libs glfw3 glew) -framework OpenGL -pthread
 ```
 
 The OpenGL framework is the macOS counterpart of Linux's `-lGL`. The package metadata provides the library search paths and GLFW/GLEW linkage. If you need an explicit-path fallback for a standard Homebrew installation, use:
 
 ```bash
-clang++ src/mazerunnerV5.4.3b.cpp -o build/mazerunnerV5.4.3b -std=c++17 -O2 -DNDEBUG -arch arm64 -I"$(brew --prefix)/include" -L"$(brew --prefix)/lib" -lglfw -lGLEW -framework Cocoa -framework OpenGL -framework IOKit -framework QuartzCore -pthread
+clang++ src/mazerunnerV5.4.3c.cpp -o build/mazerunnerV5.4.3c -std=c++17 -O2 -DNDEBUG -arch arm64 -I"$(brew --prefix)/include" -L"$(brew --prefix)/lib" -lglfw -lGLEW -framework Cocoa -framework OpenGL -framework IOKit -framework QuartzCore -pthread
 ```
 
 This is an alternative to the metadata command. It is not necessary to edit system include paths or copy headers into the project.
@@ -237,9 +237,9 @@ This is an alternative to the metadata command. It is not necessary to edit syst
 ### Step 4 — verify and run
 
 ```bash
-file build/mazerunnerV5.4.3b
-otool -L build/mazerunnerV5.4.3b
-./build/mazerunnerV5.4.3b --seed 42 --difficulty medium
+file build/mazerunnerV5.4.3c
+otool -L build/mazerunnerV5.4.3c
+./build/mazerunnerV5.4.3c --seed 42 --difficulty medium
 ```
 
 `file` should identify an arm64 Mach-O executable. `otool -L` shows the dynamic libraries/frameworks it expects. Run the manual checklist later in this document, including Retina pointer alignment and focus-loss pause. The game uses Control+A for numeric-field replacement; Command+A is not mapped by this source. Clicking a field already prepares it for replacement on the next digit.
@@ -277,7 +277,7 @@ where g++
 g++ --version
 cd /d "%USERPROFILE%\Downloads\MazeRunner"
 if not exist build mkdir build
-certutil -hashfile src\mazerunnerV5.4.3b.cpp SHA256
+certutil -hashfile src\mazerunnerV5.4.3c.cpp SHA256
 ```
 
 The first `where g++` result should be `C:\msys64\ucrt64\bin\g++.exe`. The PATH change applies to the current CMD session; repeat it when opening a new one. `cd /d` changes drive as well as directory. Compare the source hash against the package value.
@@ -296,7 +296,7 @@ dir C:\msys64\ucrt64\lib\libglew32.dll.a
 Paste this as one CMD command:
 
 ```bat
-g++ "src\mazerunnerV5.4.3b.cpp" -o "build\mazerunnerV5.4.3b.exe" -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -DNOMINMAX -DGLFW_DLL -I"C:\msys64\ucrt64\include" "C:\msys64\ucrt64\lib\libglfw3.dll.a" "C:\msys64\ucrt64\lib\libglew32.dll.a" -lopengl32 -pthread
+g++ "src\mazerunnerV5.4.3c.cpp" -o "build\mazerunnerV5.4.3c.exe" -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -DNOMINMAX -DGLFW_DLL -I"C:\msys64\ucrt64\include" "C:\msys64\ucrt64\lib\libglfw3.dll.a" "C:\msys64\ucrt64\lib\libglew32.dll.a" -lopengl32 -pthread
 ```
 
 The explicit `.dll.a` files are import libraries for the DLL versions; they avoid ambiguity with similarly named static archives. `GLFW_DLL` declares GLFW's DLL linkage. Do not add `GLEW_STATIC` to this DLL build. `NOMINMAX` prevents Windows header macros from colliding with C++ `std::min`/`std::max`. `opengl32` supplies the system GL linkage, while GLEW loads the additional context functions used by the game.
@@ -310,13 +310,13 @@ CMD does not understand Bash's `$(pkg-config ...)`, `export`, or backslash line 
 From the same CMD session:
 
 ```bat
-build\mazerunnerV5.4.3b.exe --seed 42 --difficulty medium
+build\mazerunnerV5.4.3c.exe --seed 42 --difficulty medium
 ```
 
 The PATH set above makes `glfw3.dll`, `glew32.dll`, and the compiler runtime DLLs available. For a diagnostic log file:
 
 ```bat
-build\mazerunnerV5.4.3b.exe --seed 42 --verbose > desktop-session.log 2>&1
+build\mazerunnerV5.4.3c.exe --seed 42 --verbose > desktop-session.log 2>&1
 ```
 
 This redirects output to the file, so it will not also scroll in the CMD window. Inspect it afterward with `type desktop-session.log` or a text editor.
@@ -334,7 +334,7 @@ copy "C:\msys64\ucrt64\bin\libwinpthread-1.dll" "build\"
 Use the installed toolchain to inspect imports:
 
 ```bat
-objdump -p build\mazerunnerV5.4.3b.exe | findstr /C:"DLL Name"
+objdump -p build\mazerunnerV5.4.3c.exe | findstr /C:"DLL Name"
 objdump -p C:\msys64\ucrt64\bin\glfw3.dll | findstr /C:"DLL Name"
 objdump -p C:\msys64\ucrt64\bin\glew32.dll | findstr /C:"DLL Name"
 ```
