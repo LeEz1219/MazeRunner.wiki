@@ -1,6 +1,6 @@
 # Difficulty and measured escape rates
 
-[[MazeRunner V5.4.3a wiki|Home]]
+[[MazeRunner V5.4.3b wiki|Home]]
 
 ## Exact difficulty parameters
 
@@ -10,9 +10,9 @@ All values below are read from `difficulty_settings`. Lower periods mean more fr
 |---|---:|---:|---:|
 | Minimum certified terrain solutions | 4 | 2 | 2 |
 | Loop budget percentage | 225 | 135 | 100 |
-| Monster movement interval, ms | 220 | 148 | 118 |
-| Approximate moves per simulated second | 4.55 | 6.76 | 8.47 |
-| Normal local sector side, cells | 9 | 5 | 5 |
+| Monster movement interval, ms | 210 | 148 | 126 |
+| Approximate moves per simulated second | 4.76 | 6.76 | 7.94 |
+| Normal local sector side, cells | 9 | 5 | 6 |
 | Local clue cooldown during continuous movement, ms | 200 | 0 | 0 |
 | Nominal normal radio sector side, cells | 19 | 17 | 11 |
 | Normal / relief radio cooldown, ms | 3,000 / 6,000 | 1,800 / 3,600 | 1,000 / 2,000 |
@@ -26,46 +26,39 @@ All values below are read from `difficulty_settings`. Lower periods mean more fr
 | Minimum relief hold, ms | 8,000 | 6,000 | 4,000 |
 | Added padding per relief escalation, cells per side | 4 | 4 | 2 |
 | Maximum padding, cells per side | 16 | 16 | 8 |
-| Maximum nominal expanded local sector side, cells | 41 | 37 | 21 |
+| Maximum nominal expanded local sector side, cells | 41 | 37 | 22 |
 | Maximum nominal expanded radio sector side before map limits, cells | 51 | 49 | 27 |
 | Auto-player action interval, ms | 40 | 40 | 40 |
 | Tactical horizon / beam width | 12–18 / 64 | 12–18 / 64 | 12–18 / 64 |
 
 ### Measured escape rates
 
-All 4,740 games used the bundled headless simulator. Calibration used five monsters on 21×21 and 31×31, seeds 1–400 per size and difficulty, at 60,000 simulated ms. Pooling the two sizes gives **751/800 Low (93.9%), 536/800 Medium (67.0%) and 273/800 High (34.1%)** against design targets of 92%, 65% and 35%. These rates apply to this seed protocol. The ten-monster presets are a separate, higher-pressure case.
+The shipped code ran 4,740 deterministic auto-solver games. Five-monster calibration used seeds 1–400 on both 21×21 and 31×31 with a 60-second limit. The pooled escape counts were Low 739/800 (92.38%), Medium 526/800 (65.75%), High 290/800 (36.25%). The design targets are 92%, 65% and 35%. The fresh square-map holdouts (seeds 1201–1400) yielded Low 373/400 (93.25%), Medium 251/400 (62.75%), High 158/400 (39.50%). The rectangular setup default and ten-monster presets are separate cohorts.
 
-| Sample | Rows × columns | Monsters | Difficulty | Escaped | Caught | At limit | Escape rate [95% CI] |
+| Cohort | Rows × columns | Monsters | Difficulty | Escaped | Caught | At limit | Escape rate [95% Wilson interval] |
 |---|---|---:|---|---:|---:|---:|---|
-| calibration | 21 × 21 | 5 | Low | 359/400 | 40 | 1 | 89.8% [86.4, 92.3] |
-| calibration | 21 × 21 | 5 | Medium | 254/400 | 143 | 3 | 63.5% [58.7, 68.1] |
-| calibration | 21 × 21 | 5 | High | 116/400 | 281 | 3 | 29.0% [24.8, 33.6] |
-| calibration | 31 × 31 | 5 | Low | 392/400 | 8 | 0 | 98.0% [96.1, 99.0] |
-| calibration | 31 × 31 | 5 | Medium | 282/400 | 114 | 4 | 70.5% [65.8, 74.8] |
-| calibration | 31 × 31 | 5 | High | 157/400 | 236 | 7 | 39.2% [34.6, 44.1] |
-| presets | 33 × 33 | 10 | Low | 53/60 | 7 | 0 | 88.3% [77.8, 94.2] |
-| presets | 33 × 33 | 10 | Medium | 30/60 | 30 | 0 | 50.0% [37.7, 62.3] |
-| presets | 33 × 33 | 10 | High | 9/60 | 51 | 0 | 15.0% [8.1, 26.1] |
-| presets | 63 × 63 | 10 | Low | 57/60 | 3 | 0 | 95.0% [86.3, 98.3] |
-| presets | 63 × 63 | 10 | Medium | 27/60 | 33 | 0 | 45.0% [33.1, 57.5] |
-| presets | 63 × 63 | 10 | High | 10/60 | 49 | 1 | 16.7% [9.3, 28.0] |
-| presets | 101 × 101 | 10 | Low | 60/60 | 0 | 0 | 100.0% [94.0, 100.0] |
-| presets | 101 × 101 | 10 | Medium | 43/60 | 17 | 0 | 71.7% [59.2, 81.5] |
-| presets | 101 × 101 | 10 | High | 13/60 | 47 | 0 | 21.7% [13.1, 33.6] |
-| setup | 21 × 31 | 5 | Medium | 260/400 | 136 | 4 | 65.0% [60.2, 69.5] |
+| calibration | 21 × 21 | 5 | Low | 347/400 | 47 | 6 | 86.8% [83.1%, 89.7%] |
+| calibration | 21 × 21 | 5 | Medium | 226/400 | 169 | 5 | 56.5% [51.6%, 61.3%] |
+| calibration | 21 × 21 | 5 | High | 120/400 | 277 | 3 | 30.0% [25.7%, 34.7%] |
+| calibration | 31 × 31 | 5 | Low | 392/400 | 8 | 0 | 98.0% [96.1%, 99.0%] |
+| calibration | 31 × 31 | 5 | Medium | 300/400 | 93 | 7 | 75.0% [70.5%, 79.0%] |
+| calibration | 31 × 31 | 5 | High | 170/400 | 219 | 11 | 42.5% [37.8%, 47.4%] |
+| presets | 33 × 33 | 10 | Low | 53/60 | 7 | 0 | 88.3% [77.8%, 94.2%] |
+| presets | 33 × 33 | 10 | Medium | 21/60 | 38 | 1 | 35.0% [24.2%, 47.6%] |
+| presets | 33 × 33 | 10 | High | 5/60 | 55 | 0 | 8.3% [3.6%, 18.1%] |
+| presets | 63 × 63 | 10 | Low | 58/60 | 2 | 0 | 96.7% [88.6%, 99.1%] |
+| presets | 63 × 63 | 10 | Medium | 32/60 | 28 | 0 | 53.3% [40.9%, 65.4%] |
+| presets | 63 × 63 | 10 | High | 14/60 | 45 | 1 | 23.3% [14.4%, 35.4%] |
+| presets | 101 × 101 | 10 | Low | 60/60 | 0 | 0 | 100.0% [94.0%, 100.0%] |
+| presets | 101 × 101 | 10 | Medium | 44/60 | 16 | 0 | 73.3% [61.0%, 82.9%] |
+| presets | 101 × 101 | 10 | High | 17/60 | 41 | 2 | 28.3% [18.5%, 40.8%] |
+| setup | 21 × 31 | 5 | Medium | 239/400 | 154 | 7 | 59.8% [54.9%, 64.4%] |
+| holdout | 21 × 21 | 5 | Low | 184/200 | 12 | 4 | 92.0% [87.4%, 95.0%] |
+| holdout | 21 × 21 | 5 | Medium | 121/200 | 72 | 7 | 60.5% [53.6%, 67.0%] |
+| holdout | 21 × 21 | 5 | High | 66/200 | 131 | 3 | 33.0% [26.9%, 39.8%] |
+| holdout | 31 × 31 | 5 | Low | 189/200 | 10 | 1 | 94.5% [90.4%, 96.9%] |
+| holdout | 31 × 31 | 5 | Medium | 130/200 | 63 | 7 | 65.0% [58.2%, 71.3%] |
+| holdout | 31 × 31 | 5 | High | 92/200 | 101 | 7 | 46.0% [39.2%, 52.9%] |
+| setup-holdout | 21 × 31 | 5 | Medium | 139/200 | 58 | 3 | 69.5% [62.8%, 75.5%] |
 
-The default setup is width 31, height 21, five monsters, Medium. It escaped in 260/400 games on seeds 401–800. Presets used ten monsters, seeds 1–60 and a 120,000-ms ceiling. A game still running at its ceiling counts as a non-escape. Intervals are two-sided 95% Wilson intervals for the observed fraction within each cell.
-
-Fresh seeds 1201–1400 were run separately. The square maps pooled to 382/400 Low, 278/400 Medium and 144/400 High. The rectangular default held out at 146/200, giving 406/600 across its two disjoint cohorts. Seed sets overlap across profiles or map dimensions, so those rows should not be treated as independent replications of identical conditions.
-
-| Sample | Rows × columns | Monsters | Difficulty | Escaped | Caught | At limit | Escape rate [95% CI] |
-|---|---|---:|---|---:|---:|---:|---|
-| holdout | 21 × 21 | 5 | Low | 186/200 | 14 | 0 | 93.0% [88.6, 95.8] |
-| holdout | 21 × 21 | 5 | Medium | 135/200 | 62 | 3 | 67.5% [60.7, 73.6] |
-| holdout | 21 × 21 | 5 | High | 55/200 | 144 | 1 | 27.5% [21.8, 34.1] |
-| holdout | 31 × 31 | 5 | Low | 196/200 | 3 | 1 | 98.0% [95.0, 99.2] |
-| holdout | 31 × 31 | 5 | Medium | 143/200 | 56 | 1 | 71.5% [64.9, 77.3] |
-| holdout | 31 × 31 | 5 | High | 89/200 | 110 | 1 | 44.5% [37.8, 51.4] |
-| setup-holdout | 21 × 31 | 5 | Medium | 146/200 | 54 | 0 | 73.0% [66.5, 78.7] |
-
-Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/results/calibration.json)
+Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/results/calibration.json)

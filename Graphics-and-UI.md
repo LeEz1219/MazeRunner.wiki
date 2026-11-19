@@ -1,6 +1,6 @@
 # Graphics, sprites and UI design
 
-[[MazeRunner V5.4.3a wiki|Home]]
+[[MazeRunner V5.4.3b wiki|Home]]
 
 ## Existing graphics implementation
 
@@ -18,6 +18,8 @@ The knight, exit, and ten monsters are each **20×20** arrays of palette charact
 
 One pixel is 0.044 cells wide, giving a sprite a nominal 0.88-cell width. Sprites are horizontally mirrored after left/right movement. The knight has a brief step bob and a blue octagonal ground ring. Wraith, Bat, and Evil eye receive a small sinusoidal hover. **Eye pixels show monster state: gold while roaming, red while hunting, orange while searching.** These animations are visual offsets based on simulation time; they do not interpolate actor collision positions or introduce animated sprite frames.
 
+A searching investigator briefly draws an amber diamond 0.45 cells toward the inspected corridor arm. East and west scans also turn the sprite. The diamond disappears at the scan deadline. Its direction shows where the investigator looked. The amber route overlay separately indicates a potentially obstructed player route.
+
 | Spawn ID | Appearance | Sprite constant | Cosmetic hover |
 |---:|---|---|---|
 | 0 | Goblin | `GOBLIN_SPRITE` | No |
@@ -31,7 +33,7 @@ One pixel is 0.044 cells wide, giving a sprite a nominal 0.88-cell width. Sprite
 | 8 | Evil eye | `EVIL_EYE_SPRITE` | Yes |
 | 9 | Mushroom | `MUSHROOM_SPRITE` | No |
 
-![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/monsters.png)
+![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/screenshots/monsters.png)
 
 The arranged gallery places every appearance where it can be inspected; it is not a naturally generated gameplay encounter. The render test also removes each monster in turn and checks that its absence changes visible pixels, helping detect hidden or missing variants.
 
@@ -72,7 +74,7 @@ The UI is custom immediate geometry over a **1000×760 logical canvas**. `UiTran
 
 **Esc never quits.** It pauses and resumes play, and on the result screen it returns to setup. On the setup screen it leaves a numeric field (focusing Start) and otherwise does nothing; during loading it is ignored. Quitting is explicit, through Q or the QUIT button. V5.4.1 quit immediately on Esc from setup, even while a field was being edited.
 
-The HUD shows difficulty, elapsed time and steps, plus the director phase, radio count and current row-by-column footprint. Hunting counts appear in red, or searching counts in orange when no monster is hunting. Before the first input it shows “MOVE OR PRESS G TO START”. Keep the phase and radio labels legible at the smallest supported viewport.
+The HUD shows difficulty, elapsed time and steps, plus the Director phase, menace (`M0`–`M100`), cumulative radio count and radio footprint in rows × columns. During withdrawal, `BACKSTAGE` takes the place of the normal or relief label. A widened footprint can remain visible during backstage. Hunting counts appear in red, or searching counts in orange when no monster is hunting. Before the first input it shows “MOVE OR PRESS G TO START”. Keep the phase and radio labels legible at the smallest supported viewport.
 
 ```mermaid
 stateDiagram-v2
@@ -91,4 +93,4 @@ stateDiagram-v2
 
 Generation runs on a worker that owns its captured configuration and creates only the CPU-side Maze. The loading screen is presented before that work starts. Once the future is ready, the main thread constructs the OpenGL renderer and installs both objects. Every GL object must be created and destroyed while its context remains current. A future designer change that loads GPU assets on the generation worker would violate the present threading model unless a deliberate shared-context strategy were added.
 
-The embedded bitmap font stores seven five-bit rows per glyph. Most labels uppercase their input. The version passes a case-preserving option and supplies the lowercase `a` glyph for V5.4.3a. An unsupported character renders as a question mark. Advance is six pixels times scale and text positions are manually chosen. Test new labels at narrow and high-DPI sizes and keep them clear of the HUD controls.
+The embedded bitmap font stores seven five-bit rows per glyph. Most labels uppercase their input. The version passes a case-preserving option and supplies lowercase `a` and `b` glyphs, including the suffix in `V5.4.3b`. An unsupported character renders as a question mark. Advance is six pixels times scale and text positions are manually chosen. Test new labels at narrow and high-DPI sizes and keep them clear of the HUD controls.

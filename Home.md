@@ -1,17 +1,17 @@
-# MazeRunner V5.4.3a
+# MazeRunner V5.4.3b
 
 Guide the pixel knight through a maze of raised gray walls while roaming monsters listen for your footsteps. Press **G** to watch the automatic player plan an escape. Its highlighted route reaches the exit, but it can pause or backtrack as monsters move.
 
 **New to the game?** Start with [[Playing your first maze|Playing-your-first-maze]]. If you downloaded the source, [[Building the game|Building-the-game]] has copyable commands for Ubuntu, Apple Silicon and Windows CMD.
 
-![MazeRunner gameplay](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/game.png)
+![MazeRunner gameplay](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/screenshots/game.png)
 
 ## Explore the wiki
 
 - [[Playing your first maze|Playing-your-first-maze]]
 - [[Maze generation and simulation time|Maze-generation-and-time]]
-- [[Monster senses, patrols and interception|Monster-AI]]
-- [[Director radio and intensity relief|Director]]
+- [[Monster senses, suspicion sweeps and pack duties|Monster-AI]]
+- [[Director radio, menace and withdrawal|Director]]
 - [[Auto-solver, backtracking and the route overlay|Auto-solver]]
 - [[Difficulty and measured escape rates|Difficulty-and-balance]]
 - [[Graphics, sprites and UI design|Graphics-and-UI]]
@@ -20,12 +20,16 @@ Guide the pixel knight through a maze of raised gray walls while roaming monster
 - [[Headless simulation, tests and reproduction|Headless-and-validation]]
 - [[Screenshot gallery and troubleshooting|Screenshots-and-troubleshooting]]
 
-## What changed in V5.4.3a?
+## What changed in V5.4.3b?
 
-The director can broadcast a coarse search area to monsters beyond hearing range. During relief it widens the search and releases interceptors. The HUD exposes those changes, and the terminal records who received a report. The full route overlay now accounts for the cost of entering an occupied cell. Held-key movement shares the simulation clock with monster moves.
+When a clue comes in, one investigator leads the search. Other monsters cover the perimeter or intercept at a chokepoint. When the trail goes cold, the lead can pause at a junction and check an unexplored arm. Repeated local observations can teach an individual monster to check alcoves, anticipate a heading, ambush a loop junction or double back.
+
+The Director builds menace as pressure rises. At 76 it opens a quiet interval, releases guards and requests a physical withdrawal. Footsteps and collisions stay live. To watch an example, run the default five-monster Medium setup with seed 8 and press G. Look for BACKSTAGE at 8.600 s. [[Encounter timeline|Director]]
 
 ## Release evidence
 
-Ubuntu built the graphical game and simulator and passed 13 CTest cases. A second Linux run passed 32 validation commands. Across the 2,400 five-monster calibration games, escape rates were 93.9% Low, 67.0% Medium and 34.1% High. The full data set contains 4,740 games across calibration, preset, default and holdout configurations. The developer kit includes 18 screenshots. Native macOS and Windows runs are unverified for this release.
+Across the five-monster 21×21 and 31×31 calibration maps, 739/800 Low, 526/800 Medium, and 290/800 High games escaped (92.38%, 65.75%, and 36.25%). On 400 fresh games per difficulty, the counts were 373, 251, and 158. The full benchmark covers 4,740 games, including the rectangular default and ten-monster presets. [[All map sizes and confidence intervals|Difficulty-and-balance]]
 
-[Download the developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/dist/MazeRunner-V5.4.3a-Documentation-and-Validation.zip) · [Annotated source](https://github.com/LeEz1219/MazeRunner/blob/f283692731db01ef639c71d7a81c6090b04d924f/01-Source-Line-by-Line.md) · [Published CI run](https://github.com/LeEz1219/MazeRunner/actions/runs/44444571310)
+Ubuntu built the graphical game and simulator and passed all 13 CTest cases. The direct Linux runner passed all 32 checks, including offscreen rendering, input callbacks and sanitizers. The 18 reference images include the setup version label and the HUD during withdrawal. The platform guide includes native macOS and Windows build instructions. Native runs on those platforms are still unverified.
+
+[Download the developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/dist/MazeRunner-V5.4.3b-Documentation-and-Validation.zip) · [Annotated source](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/01-Source-Line-by-Line.md) · [Ubuntu CTest record](https://github.com/LeEz1219/MazeRunner/blob/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/results/cmake/validation.json)

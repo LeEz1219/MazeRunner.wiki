@@ -1,10 +1,10 @@
 # Playing your first maze
 
-[[MazeRunner V5.4.3a wiki|Home]]
+[[MazeRunner V5.4.3b wiki|Home]]
 
 Choose Medium, keep the default width of 31 and height of 21, and select **Start**. The knight begins by the left entrance. Reach the green exit on the right without stepping onto a monster. The board stays still until your first successful move or until you enable auto-solve. To learn the controls at your own pace, set the monster count to zero.
 
-![Default setup](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/setup.png)
+![Default setup](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/screenshots/setup.png)
 
 | Input | Action |
 |---|---|
@@ -15,8 +15,8 @@ Choose Medium, keep the default width of 31 and height of 21, and select **Start
 | Tab, Shift+Tab, Enter | Navigate the setup controls and activate the selection. |
 | Q or Quit | Exit the application. |
 
-**Read the HUD.** A red count shows hunting monsters. An orange search count appears when none is hunting. The director readout gives its phase, cumulative broadcasts and current search area in rows by columns. A normal colored route avoids presently occupied cells. An amber route crosses a monster or uses basic terrain guidance because the weighted route is blocked. Monsters can move before you reach a highlighted cell.
+**Read the HUD.** A red count shows hunting monsters. An orange search count appears when none is hunting. The Director readout shows menace (M0–M100), cumulative radio broadcasts and the radio footprint in rows × columns. BACKSTAGE means the pack is withholding radio while an eligible monster disengages. You can still be heard or caught. A small amber diamond beside a searching monster points into the corridor it is checking. A normal colored route avoids presently occupied cells. An amber route crosses a monster or uses basic terrain guidance because the weighted route is blocked. Monsters can move before you reach a highlighted cell.
 
 **Choose a map.** Small is 33×33, Standard is 63×63 and Large is 101×101. The default rectangular setup is separate from those presets. You can edit either dimension from 5 to 501 and request zero to ten monsters. Even dimensions round upward to odd values. Losing window focus pauses the game. Resume explicitly when you return.
 
-![Game viewport](https://raw.githubusercontent.com/LeEz1219/MazeRunner/f283692731db01ef639c71d7a81c6090b04d924f/artifacts/screenshots/game.png)
+![Game viewport](https://raw.githubusercontent.com/LeEz1219/MazeRunner/41f39467470cc5e8c2154cd0357d46c27a919c0e/artifacts/screenshots/game.png)
