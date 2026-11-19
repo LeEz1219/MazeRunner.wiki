@@ -28,7 +28,7 @@ The pack shares lessons across its members. Dead-end checks require a failed loc
 
 ## Release evidence
 
-The 4,740 seeded runs include 800 calibration games per difficulty. Low escaped 740 times (92.50%), Medium 529 (66.13%) and High 271 (33.88%). The independent square-map holdout counts were 376, 261 and 143 escapes in 400 games per difficulty. [[All map sizes and intervals|Difficulty-and-balance]]
+The 4,740 seeded runs include 800 calibration games per difficulty. Low escaped 740 times (92.50%), Medium 529 (66.12%) and High 271 (33.88%). The independent square-map holdout counts were 376, 261 and 143 escapes in 400 games per difficulty. [[All map sizes and intervals|Difficulty-and-balance]]
 
 The direct Linux runner passed all 32 checks, including sanitizers and both EGL suites. Ubuntu built the desktop and headless executables and passed all 13 CTest cases. The reference HUD shows seed 8 at 12.400 seconds during a physical retreat. [[Reproduction and fixtures|Headless-and-validation]]
 
