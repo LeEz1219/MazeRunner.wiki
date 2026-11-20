@@ -4,7 +4,7 @@
 
 The knight, exit and ten monster masters are 20×20 indexed images drawn as camera-facing colored geometry. The amber scan marker shows the chosen corridor, while eye color communicates sensory state. For exact Figma export settings, palette bytes and a converter, see [[Redesigning the artwork|Redesigning-the-game]].
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/03-Graphics-Design.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/03-Graphics-Design.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp)
 
 ## Existing graphics implementation
 
@@ -37,7 +37,7 @@ A searching investigator briefly draws an amber diamond 0.45 cells toward the in
 | 8 | Evil eye | `EVIL_EYE_SPRITE` | Yes |
 | 9 | Mushroom | `MUSHROOM_SPRITE` | No |
 
-![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/monsters.png)
+![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/monsters.png)
 
 The arranged gallery places every appearance where it can be inspected; it is not a naturally generated gameplay encounter. The render test also removes each monster in turn and checks that its absence changes visible pixels, helping detect hidden or missing variants.
 
@@ -98,3 +98,5 @@ stateDiagram-v2
 Generation runs on a worker that owns its captured configuration and creates only the CPU-side Maze. The loading screen is presented before that work starts. Once the future is ready, the main thread constructs the OpenGL renderer and installs both objects. Every GL object must be created and destroyed while its context remains current. A future designer change that loads GPU assets on the generation worker would violate the present threading model unless a deliberate shared-context strategy were added.
 
 The embedded bitmap font stores seven five-bit rows per glyph. Most labels uppercase their input. The version passes a case-preserving option and supplies lowercase `a`, `b` and `c` glyphs, for historical suffixes. The current version string is `V5.4.4`. An unsupported character renders as a question mark. Advance is six pixels times scale and text positions are manually chosen. Test new labels at narrow and high-DPI sizes and keep them clear of the HUD controls.
+
+Start with the [[visual design philosophy and junior Figma exercise|Redesigning-the-game]], then try a one-pixel change to the goblin ear. [Editable starter ZIP](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cebf913539c3eb8adb8e82cff8dded69433e5723/design/MazeRunner-v5.4.4-Figma-starter.zip)

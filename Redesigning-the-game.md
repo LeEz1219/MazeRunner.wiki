@@ -1,16 +1,46 @@
 # Redesigning the artwork and interface
 
-[[MazeRunner v5.4.4 wiki|Home]]
+[[Wiki home|Home]] · [Full graphics guide](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/03-Graphics-Design.md)
 
-For the current renderer, deliver a transparent 20×20 master and indexed rows for a character, seven masks per bitmap glyph, logical UI bounds for controls and numeric face colors for stone. Work from the handoff table below. The later sections describe the engine work that richer texture or model proposals would require.
+## Original design philosophy
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/03-Graphics-Design.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
+A player looking at a crowded maze needs to answer three questions quickly: Where is the knight? Which squares can it enter? What is the nearest monster doing? The original graphics guide connects each of those decisions to a drawing choice. Start your redesign by looking at the [game at fit zoom](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/game.png) and the [character gallery](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/monsters.png).
 
-## Figma production handoff
+**Give the maze depth while keeping its directions easy to read.** The black corridors show where the knight can walk. Raised gray walls, a brighter top edge and darker exposed sides make the solid cells legible. The fixed 25-degree tilt lets you see wall height while up, down, left and right still correspond to the maze grid. If you add stone detail, zoom out to a whole maze. A crack in a wall should still read as a mark on stone. If it looks like an opening, reduce its contrast.
+
+**“Use silhouette to distinguish creatures before relying on color.”** That principle from the original guide matters most when a character is only a few pixels across. A bat’s wings, a spider’s spread legs and a mushroom’s cap should identify them even if all three are drawn in the same ink. Leave gaps between limbs and keep the feet aligned when the character turns. The small knight and blue ring help the player find their own piece among ten distinct monsters. [Original redesign guidance](https://github.com/LeEz1219/MazeRunner/blob/70e9affae3c6ee5bdf2fc45803ad62b15ef85560/02-AI-Graphics-and-Redesign.md#9-redesign-path-a-keep-the-single-file-art-pipeline)
+
+**Give color a consistent job.** The green exit marks the destination. A monster’s gold, orange and red eyes tell the player whether it is roaming, searching or hunting. The small amber diamond beside a searching monster points down the corridor it checked. An amber line across the floor describes risk on the player’s route. In a new drawing, keep those two cues distinguishable by shape and placement. Check the same scene both at fit zoom and close up. [HUD example](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/hud.png)
+
+**Let the player trust what they see and click.** The knight’s bob and a creature’s hover give the pieces life while their positions still read as single grid cells. Keep each actor’s footprint and the player marker readable beside walls. Apply the same principle to menus: the visible button should occupy the area that responds to a click, and a keyboard player should be able to see which button has focus. The original guide includes single-file pixel art, texture sheets and 3D characters as different redesign paths. The exercise below uses the art pipeline that ships with v5.4.4.
+
+## First Figma task: redraw one goblin
+
+**Deliver one editable Figma frame and one file named `goblin.png`.** The frame lets another designer adjust your work. The PNG is the finished picture the developer converts for the game. Everything in this exercise can be done in Figma.
+
+[Download the Figma starter ZIP](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/design/MazeRunner-v5.4.4-Figma-starter.zip). If GitHub opens a file page, choose **Download raw file**. Unzip the download. Open `reference/goblin.png` to see the starting artwork. A *pixel* is one square of color. This picture is 20 pixels across and 20 down. The empty border counts toward those dimensions.
+
+1. **Make the canvas.** Open a Figma Design file. Press **F** for the Frame tool and draw a frame. In the right panel set **W** and **H** to **20**. Double-click the frame name in Layers and type `goblin`. Remove the frame’s background fill and enable **Clip content**. A *frame* is the box that sets the size of the exported image.
+2. **Bring in the editable drawing.** Drag `editable/goblin.svg` into the design file. In the Layers panel, drag the imported layer under `goblin` so it is indented inside the frame. Keep it at the original size. Compare the placement with `reference/goblin.png`: the top and bottom rows should be empty. If the art shifted when imported, place the reference inside the frame at X=0, Y=0, W=20, H=20, align the artwork to it, then hide the reference using its eye icon. Zoom in until you can see individual squares.
+3. **Change one feature.** Try lengthening the left ear by one green pixel. Press **R** for Rectangle, draw a square, set W=1 and H=1, and give it the same green fill as the adjoining ear pixel. Use whole-number X and Y values so the edges stay sharp. Keep the four gold eye pixels in this master. The game recolors those pixels for each monster state. Look at `examples/goblin-states.png` to see the same face roaming, searching and hunting from left to right.
+4. **Export the drawing.** In Layers select the outer **goblin** frame. Under **Export** in the right panel, add an export setting, select **PNG** and **1×**, then select **Export goblin**. Open the PNG’s file information: the expected size is **20 × 20**. A 40 × 40 export means the scale was 2×. A cropped export usually means only the artwork was selected. A solid background means a frame fill or reference layer is still visible. [Figma export help](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma)
+5. **Hand it over.** Compare the PNG on both light and dark backgrounds and look at it at actual size. Copy a link to the editable frame with access for the project team. Send the link, PNG and one sentence describing the change, such as “Extended the left ear by one pixel and kept the foot position.” The developer converts the PNG into the game’s palette and checks the result in play.
+
+### If you were assigned a wall, button or letter
+
+| Asset | First exercise | What to hand over |
+|---|---|---|
+| Stone wall | Use a screenshot of one corner. Mark the north edge with an arrow, duplicate the view and make that edge brighter in the second drawing. Look at both from a distance. | Editable frame plus a PNG showing before and after, with a color swatch beside the arrow. The developer applies it to the procedural wall material. |
+| Start button | On a 1000×760 frame, place ENTER THE MAZE at X=50, Y=658, W=500, H=56. Draw four versions: ready to click, selected by keyboard, being pressed, and unavailable. Check that the label fits all four. | Frame link and proposed bounds. The starter’s `examples/start-button.csv` shows how to record the position and size. |
+| Capital A | Open `examples/glyph-A.svg`. Draw inside five columns and seven rows. Place a copy beside another letter with a one-pixel gap to check spacing. | Frame link and a transparent 5×7 PNG named `glyph-A.png`. The developer converts its filled squares into the game's font data. |
+
+For a first sprite assignment, you can stop here. The sections below preserve the renderer specification, integration instructions and longer-term redesign options for the development team.
+
+## 3. Technical reference for the full art pipeline
 
 A contributor can replace any shipped sprite or glyph by delivering its indexed grid. Walls and menus are drawn by C++ from numeric specifications. The game opens no artwork directory at startup. Choose the deliverable in this table before drawing so that the artist and integrator agree on what can actually ship in v5.4.4.
 
-| Asset | Designer delivers | Developer integration point |
+| Asset | Full integration materials (developer prepares numeric formats) | Developer integration point |
 |---|---|---|
 | Knight, exit and ten monsters | Editable Figma components, 20×20 transparent master PNGs at 1×, matching 20-line indexed text grids | Replace the corresponding static `PixelSprite` initializer. Keep registry IDs, compile the existing static assertions and check the render fixture. |
 | Stone cap, bevels and sides | Annotated tile drawing, neutral-color swatches and numeric material recipe in JSON or CSV | Apply the numbers in `build_wall_mesh` and `WALL_HEIGHT`. The mesh bakes colors into vertices. |
@@ -78,7 +108,7 @@ for row in rows:
     print(f'    "{row}",')
 ```
 
-For example, save the snippet as `sprite_rows.py` and run `python3 sprite_rows.py goblin.png`. Paste the twenty quoted rows between the existing initializer braces for `GOBLIN_SPRITE`. Build, then compare the roaming, searching, hunting and mirrored poses against the monster roster image. An eye that stays yellow in Hunting was probably mapped to `Y`; a creature that shifts sideways on turning usually lost padding. Compile-time row validation catches wrong dimensions and unknown symbols. The state-rendering fixture catches mistakes that still use legal symbols. [Roster fixture](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/monsters.png) · [Render tests](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/render_tests.cpp)
+For example, save the snippet as `sprite_rows.py` and run `python3 sprite_rows.py goblin.png`. Paste the twenty quoted rows between the existing initializer braces for `GOBLIN_SPRITE`. Build, then compare the roaming, searching, hunting and mirrored poses against the monster roster image. An eye that stays yellow in Hunting was probably mapped to `Y`; a creature that shifts sideways on turning usually lost padding. Compile-time row validation catches wrong dimensions and unknown symbols. The state-rendering fixture catches mistakes that still use legal symbols. [Roster fixture](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/monsters.png) · [Render tests](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/tests/render_tests.cpp)
 
 ### Specify stone and floor materials
 
@@ -100,13 +130,13 @@ This example records the current material in a designer-readable form. Hand over
 
 Start a 1000×760 logical frame. Reconstruct Setup, Loading, Playing/HUD, Paused and both Result outcomes from the reference captures. Build button and numeric-field components with default, focus, pressed and disabled variants; also draw the invalid-value state and the pre-first-move hint. For each interactive control export a table with its existing widget ID, parent screen, top-left logical coordinates, width, height, text scale, alignment and focus order. Use actual production labels, including the longest radio footprint, counters and the numeric version string. Present read-only panels and clickable controls as separate layers so engineers can map them to their owners. Overlay each proposed hit rectangle on the visible button to catch alignment errors.
 
-Test the composition in an 800×600 minimum-size frame, a wide frame and a portrait frame. For a framebuffer of size $W,H$, UI scale is $s=\min(W/1000,H/760)$ and the content offset is $((W-1000s)/2,(H-760s)/2)$. Use centered, uniform scale in these preview instances. At 1600×900, $s=900/760$ and the side margins are about 208 pixels each. Include a 2× framebuffer preview of one button with the same logical hit target, plus a zoomed-out HUD over a 101×101 map. A HUD label that passes on a blank canvas may disappear over bright wall tops. [Setup](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/setup.png) · [Portrait](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/setup-portrait.png) · [High-zoom view](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/zoom.png)
+Test the composition in an 800×600 minimum-size frame, a wide frame and a portrait frame. For a framebuffer of size $W,H$, UI scale is $s=\min(W/1000,H/760)$ and the content offset is $((W-1000s)/2,(H-760s)/2)$. Use centered, uniform scale in these preview instances. At 1600×900, $s=900/760$ and the side margins are about 208 pixels each. Include a 2× framebuffer preview of one button with the same logical hit target, plus a zoomed-out HUD over a 101×101 map. A HUD label that passes on a blank canvas may disappear over bright wall tops. [Setup](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/setup.png) · [Portrait](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/setup-portrait.png) · [High-zoom view](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/artifacts/screenshots/zoom.png)
 
 For the font, use a frame of five columns by seven rows for each supported glyph. Keep the sixth advance column empty. Deliver rows as seven integers 0–31, top first, with the leftmost pixel as bit 4. For example the current capital A is `[14,17,17,31,17,17,17]`; its crossbar 31 fills all five columns. Include A–Z, digits, the punctuation handled by `ui_glyph`, space, the question-mark fallback and the supported lowercase suffix letters. Supply a proof reading `BACKSTAGE M100`, `V5.4.4` and `21X25`, at actual text scale. A TTF can accompany a concept board, but replacing the runtime font needs these masks or a separate font rasterization feature.
 
-Before sign-off, run the build and offscreen render/app suites. Compare the monster roster, zoom, setup-wide, setup-small and HUD captures. Look for a mismatched eye role, trimmed pivot, white seam, invisible scan direction, clipped glyph, or control whose click area disagrees with its visible frame. For a purely visual edit, repeat a fixed headless run and compare its simulation outcome and counters. [Build, reproduction and screenshot catalogue](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/04-Build-Test-and-Reproduce.md)
+Before sign-off, run the build and offscreen render/app suites. Compare the monster roster, zoom, setup-wide, setup-small and HUD captures. Look for a mismatched eye role, trimmed pivot, white seam, invisible scan direction, clipped glyph, or control whose click area disagrees with its visible frame. For a purely visual edit, repeat a fixed headless run and compare its simulation outcome and counters. [Build, reproduction and screenshot catalogue](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/04-Build-Test-and-Reproduce.md)
 
-## Redesign path A: keep the single-file art pipeline
+## 4. Redesign path A: keep the single-file art pipeline
 
 This is the smallest engineering change for a graphic designer's first pass. Keep all simulation code and the appearance registry order intact. Redraw each sprite on an exact 20×20 canvas using the existing palette, preserving a common foot position and the knight's approximate cell footprint. Replace the twenty corresponding string rows. Each row must contain exactly twenty symbols, and every symbol must be in `valid_sprite`'s whitelist. Compile-time assertions catch malformed dimensions and unknown symbols before the game runs.
 
@@ -118,23 +148,23 @@ For UI rearrangement, change rectangles in `UiState::widgets` and matching descr
 
 | Desired edit | Primary source location | Related constraints |
 |---|---|---|
-| Knight or exit drawing | [Knight sprite](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2714), [Exit sprite](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2846) | 20 rows × 20 symbols; shared palette |
-| Ten monster drawings | [Monster sprites](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2726) onward | Keep registry pointers and stable IDs |
-| Registry names/hover flags | [Appearance registry](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2865) | Hover is cosmetic; registry size must cover max count |
-| Sprite validation | [Sprite validation](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2886) | Add new palette symbols here as well as color mapping |
-| Wall style | [Wall mesh](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2921) | Static upload, exposed faces, large-map policy |
-| Sprite and eye colors | [Palette](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2965) | Global effect across all art using a symbol |
-| World sprite size/anchor | [Sprite placement](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L2990) | Camera-facing construction and wall occlusion |
-| Camera fit/tilt/zoom | [Projection](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3022) | Projection and sprite orientation must agree |
-| Route colors/thickness | [Route overlay](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3053) | Preserve monster-free/amber semantics |
-| Widget rectangles and labels | [Widgets](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3145) | Shared hit testing and keyboard order |
-| Font shapes | [Bitmap glyphs](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3270) | Seven rows, five bits; text metrics elsewhere |
-| Menu palette and layout | [UI geometry](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3484) | Labels, panels, and widgets need coordinated spacing |
-| HUD text and counters | [HUD](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3565) | Keep start prompt and counters clear of the HUD buttons |
-| Junction scan diamond | [World drawing](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L3419) | Keep its direction legible and let the scan deadline control visibility. |
-| Difficulty balance | [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp#L131) | Re-run the calibration script after any change |
+| Knight or exit drawing | [Knight sprite](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2714), [Exit sprite](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2846) | 20 rows × 20 symbols; shared palette |
+| Ten monster drawings | [Monster sprites](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2726) onward | Keep registry pointers and stable IDs |
+| Registry names/hover flags | [Appearance registry](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2865) | Hover is cosmetic; registry size must cover max count |
+| Sprite validation | [Sprite validation](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2886) | Add new palette symbols here as well as color mapping |
+| Wall style | [Wall mesh](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2921) | Static upload, exposed faces, large-map policy |
+| Sprite and eye colors | [Palette](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2965) | Global effect across all art using a symbol |
+| World sprite size/anchor | [Sprite placement](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L2990) | Camera-facing construction and wall occlusion |
+| Camera fit/tilt/zoom | [Projection](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3022) | Projection and sprite orientation must agree |
+| Route colors/thickness | [Route overlay](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3053) | Preserve monster-free/amber semantics |
+| Widget rectangles and labels | [Widgets](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3145) | Shared hit testing and keyboard order |
+| Font shapes | [Bitmap glyphs](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3270) | Seven rows, five bits; text metrics elsewhere |
+| Menu palette and layout | [UI geometry](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3484) | Labels, panels, and widgets need coordinated spacing |
+| HUD text and counters | [HUD](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3565) | Keep start prompt and counters clear of the HUD buttons |
+| Junction scan diamond | [World drawing](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L3419) | Keep its direction legible and let the scan deadline control visibility. |
+| Difficulty balance | [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/cebf913539c3eb8adb8e82cff8dded69433e5723/src/mazerunnerV5.4.4.cpp#L131) | Re-run the calibration script after any change |
 
-## Redesign path B: external texture sprites and richer animation
+## 5. Redesign path B: external texture sprites and richer animation
 
 An external sprite sheet would let a designer iterate in an image editor without rewriting C++ strings. This is a **proposed extension**, not a loader already present in V5.4.4. A concrete initial asset contract could preserve 20×20 logical frames, transparent RGBA backgrounds, a documented foot pivot, and named clips for idle, walk, hunting, and searching. A separate manifest would map the ten stable appearance IDs to sheet regions and frame timings. Larger source art is also possible, but the logical world footprint must be chosen explicitly rather than inferred from image dimensions.
 
@@ -144,7 +174,7 @@ Animation should live in render state and be keyed to simulation events or times
 
 A designer handoff should specify canvas/frame size, foot pivot, intended world size, transparent margin, palette/color-space policy, direction conventions, animation durations, and the three monster-state cues (roaming, hunting, searching). Deliver an overview sheet plus isolated frames and preview both at actual small in-game scale. Those deliverables are recommendations for a future art pass; the current package supplies the existing embedded-art screenshots and source, not a new texture pipeline.
 
-## Redesign path C: true 3D characters or a broader renderer change
+## 6. Redesign path C: true 3D characters or a broader renderer change
 
 Replacing billboard actors with real models is a larger change. It requires mesh/asset import, normals, material definitions, model transforms, animation data, and lighting if the models should appear shaded. A rigged knight also needs bone transforms or another explicit animation scheme. Merely extruding current pixel quads does not create articulated character animation.
 
@@ -152,7 +182,7 @@ Preserve the tile-centered simulation as the authoritative gameplay representati
 
 The current portable renderer targets OpenGL 3.3 core and uses GLSL 3.30. Any new shader or asset technique must fit the chosen supported platform baseline or introduce an explicitly documented alternative renderer. macOS's existing OpenGL route should be treated as a compatibility target when evaluating new effects. A backend migration would be a separate engineering project; there is no existing abstraction here that automatically converts GL draw calls to another graphics API.
 
-## Validation workflow for visual changes
+## 7. Validation workflow for visual changes
 
 Begin with a reproducible seed and unchanged dimensions, count, difficulty, compiler, and standard library. Compare headless simulation outputs before/after after excluding measured host compute time. An art-only edit should not change the simulation state or consume additional simulation randomness. Run the portable regression suite for sprite validity, geometry/camera invariants, all profiles, pack coordination, clue privacy, learned search choices, the release-label glyphs, and UI state. The EGL suite compares the horizontal positions of the scan diamond for left and right gazes and checks that the pixels disappear at expiry. Then run the real-GL render and injected-application suites on Linux (both run under CTest when EGL is available) and inspect the generated PNGs. A gameplay or balance change should also re-run `scripts/run_calibration.py`.
 
