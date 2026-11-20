@@ -1,6 +1,10 @@
 # Difficulty and measured escape rates
 
-[[MazeRunner V5.4.3c wiki|Home]]
+[[MazeRunner v5.4.4 wiki|Home]]
+
+Compare escape counts within one board size, monster count and time budget. Each calibration percentage pools two maps with five monsters. The ten-monster presets and the fresh-seed holdout are separate cohorts. Below are all 4,740 games grouped by experimental condition.
+
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp)
 
 ## Exact difficulty parameters
 
@@ -36,32 +40,32 @@ All values below are read from `difficulty_settings`. Lower periods mean more fr
 
 ### Measured escape rates
 
-The release benchmark covers 4,740 deterministic auto-solver games. Five-monster calibration uses seeds 1–400 on 21×21 and 31×31 with a 60-second limit. The pooled counts were Low 740/800 (92.50%), Medium 529/800 (66.12%), High 271/800 (33.88%). The design targets are 92%, 65% and 35%. The independent seed cohort on the same maps (1201–1400) produced Low 376/400 (94.00%), Medium 261/400 (65.25%), High 143/400 (35.75%). The rectangular setup and ten-monster presets are reported separately.
+The release benchmark covers 4,740 deterministic auto-solver games. Five-monster calibration uses seeds 1–400 on 21×21 and 31×31 with a 60-second limit. The pooled calibration counts were Low 748/800 (93.50%), Medium 532/800 (66.50%), High 262/800 (32.75%). The design targets are 92%, 65% and 35%. On the independent square-map holdout (seeds 1201–1400) the counts were Low 376/400 (94.00%), Medium 259/400 (64.75%), High 135/400 (33.75%). Rectangular setup and ten-monster presets are reported separately.
 
 | Cohort | Rows × columns | Monsters | Difficulty | Escaped | Caught | At limit | Escape rate [95% Wilson interval] |
 |---|---|---:|---|---:|---:|---:|---|
-| calibration | 21 × 21 | 5 | Low | 358/400 | 36 | 6 | 89.5% [86.1%, 92.1%] |
-| calibration | 21 × 21 | 5 | Medium | 244/400 | 146 | 10 | 61.0% [56.1%, 65.6%] |
-| calibration | 21 × 21 | 5 | High | 98/400 | 298 | 4 | 24.5% [20.5%, 28.9%] |
-| calibration | 31 × 31 | 5 | Low | 382/400 | 14 | 4 | 95.5% [93.0%, 97.1%] |
-| calibration | 31 × 31 | 5 | Medium | 285/400 | 106 | 9 | 71.2% [66.6%, 75.5%] |
-| calibration | 31 × 31 | 5 | High | 173/400 | 221 | 6 | 43.2% [38.5%, 48.1%] |
-| presets | 33 × 33 | 10 | Low | 49/60 | 11 | 0 | 81.7% [70.1%, 89.4%] |
-| presets | 33 × 33 | 10 | Medium | 23/60 | 36 | 1 | 38.3% [27.1%, 51.0%] |
-| presets | 33 × 33 | 10 | High | 3/60 | 57 | 0 | 5.0% [1.7%, 13.7%] |
-| presets | 63 × 63 | 10 | Low | 59/60 | 1 | 0 | 98.3% [91.1%, 99.7%] |
-| presets | 63 × 63 | 10 | Medium | 39/60 | 21 | 0 | 65.0% [52.4%, 75.8%] |
-| presets | 63 × 63 | 10 | High | 14/60 | 46 | 0 | 23.3% [14.4%, 35.4%] |
+| calibration | 21 × 21 | 5 | Low | 362/400 | 30 | 8 | 90.5% [87.2%, 93.0%] |
+| calibration | 21 × 21 | 5 | Medium | 242/400 | 144 | 14 | 60.5% [55.6%, 65.2%] |
+| calibration | 21 × 21 | 5 | High | 93/400 | 305 | 2 | 23.2% [19.4%, 27.6%] |
+| calibration | 31 × 31 | 5 | Low | 386/400 | 12 | 2 | 96.5% [94.2%, 97.9%] |
+| calibration | 31 × 31 | 5 | Medium | 290/400 | 99 | 11 | 72.5% [67.9%, 76.6%] |
+| calibration | 31 × 31 | 5 | High | 169/400 | 226 | 5 | 42.2% [37.5%, 47.1%] |
+| presets | 33 × 33 | 10 | Low | 52/60 | 8 | 0 | 86.7% [75.8%, 93.1%] |
+| presets | 33 × 33 | 10 | Medium | 26/60 | 33 | 1 | 43.3% [31.6%, 55.9%] |
+| presets | 33 × 33 | 10 | High | 8/60 | 52 | 0 | 13.3% [6.9%, 24.2%] |
+| presets | 63 × 63 | 10 | Low | 57/60 | 3 | 0 | 95.0% [86.3%, 98.3%] |
+| presets | 63 × 63 | 10 | Medium | 38/60 | 22 | 0 | 63.3% [50.7%, 74.4%] |
+| presets | 63 × 63 | 10 | High | 15/60 | 45 | 0 | 25.0% [15.8%, 37.2%] |
 | presets | 101 × 101 | 10 | Low | 59/60 | 1 | 0 | 98.3% [91.1%, 99.7%] |
-| presets | 101 × 101 | 10 | Medium | 47/60 | 12 | 1 | 78.3% [66.4%, 86.9%] |
-| presets | 101 × 101 | 10 | High | 17/60 | 43 | 0 | 28.3% [18.5%, 40.8%] |
+| presets | 101 × 101 | 10 | Medium | 46/60 | 14 | 0 | 76.7% [64.6%, 85.6%] |
+| presets | 101 × 101 | 10 | High | 14/60 | 44 | 2 | 23.3% [14.4%, 35.4%] |
 | setup | 21 × 31 | 5 | Medium | 264/400 | 124 | 12 | 66.0% [61.2%, 70.5%] |
-| holdout | 21 × 21 | 5 | Low | 185/200 | 9 | 6 | 92.5% [88.0%, 95.4%] |
-| holdout | 21 × 21 | 5 | Medium | 116/200 | 78 | 6 | 58.0% [51.1%, 64.6%] |
-| holdout | 21 × 21 | 5 | High | 58/200 | 142 | 0 | 29.0% [23.2%, 35.6%] |
-| holdout | 31 × 31 | 5 | Low | 191/200 | 7 | 2 | 95.5% [91.7%, 97.6%] |
+| holdout | 21 × 21 | 5 | Low | 185/200 | 11 | 4 | 92.5% [88.0%, 95.4%] |
+| holdout | 21 × 21 | 5 | Medium | 114/200 | 82 | 4 | 57.0% [50.1%, 63.7%] |
+| holdout | 21 × 21 | 5 | High | 51/200 | 148 | 1 | 25.5% [20.0%, 32.0%] |
+| holdout | 31 × 31 | 5 | Low | 191/200 | 8 | 1 | 95.5% [91.7%, 97.6%] |
 | holdout | 31 × 31 | 5 | Medium | 145/200 | 53 | 2 | 72.5% [65.9%, 78.2%] |
-| holdout | 31 × 31 | 5 | High | 85/200 | 112 | 3 | 42.5% [35.9%, 49.4%] |
-| setup-holdout | 21 × 31 | 5 | Medium | 140/200 | 57 | 3 | 70.0% [63.3%, 75.9%] |
+| holdout | 31 × 31 | 5 | High | 84/200 | 112 | 4 | 42.0% [35.4%, 48.9%] |
+| setup-holdout | 21 × 31 | 5 | Medium | 144/200 | 53 | 3 | 72.0% [65.4%, 77.8%] |
 
-Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/results/calibration.json)
+Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/results/calibration.json)

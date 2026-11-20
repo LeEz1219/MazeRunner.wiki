@@ -1,8 +1,10 @@
 # Auto-solver, backtracking and the route overlay
 
-[[MazeRunner V5.4.3c wiki|Home]]
+[[MazeRunner v5.4.4 wiki|Home]]
 
-The solver forecasts intent and separately bounds physical reach. A High hunter that has spent its notice beat can close four cells in 447 ms. For the pursuer’s side of this encounter, see [[Monster AI|Monster-AI]].
+The automatic player sees the board and monster positions and forecasts a short prefix of their actions. The v5.4.4 rollout includes both retreaters’ private route copies and junction scans. The 447 ms High example explains how a gait change can invalidate an apparently safe move.
+
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp)
 
 ## Automatic player AI
 
@@ -19,9 +21,9 @@ Guidance is a weighted shortest-path field from the exit, computed with Dial's b
 
 For a step from v into u, the candidate cost is `1 + entry_penalty(u) + distance[u]`. Relaxation stores the successor u that achieved this value. Simply choosing the neighbor with the lowest remaining distance can hide the cost of entering that neighbor and draw a route through a monster. The overlay follows the stored chain all the way to the exit. An occupied route or the fallback for a disconnected weighted field is amber. With zero monsters a downhill terrain step is sufficient. Tactical decisions may wait, retreat or take another branch.
 
-![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/hud.png)
+![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/hud.png)
 
-The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace in section 5 uses seed 26. [HUD capture](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/results/director-relief.log)
+The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace on the [[Director|Director]] page uses seed 26. [HUD capture](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/results/director-relief.log)
 
 ### Tactical forecast and beam search
 
@@ -42,3 +44,9 @@ When near or parked monsters block every exit route, the player can stand still 
 After the waiting budget, or after 2,400 ms without recognized navigation progress, recovery can select a temporary detour goal. Search explores at most 4,096 cells and depth 32, considers sufficiently distant candidates, and checks time clearance relative to estimated travel. It rewards room to maneuver, junctions, and movement away from repeated cells, while penalizing dead ends, exit-distance increase (weighted by boldness), returning to the entrance, and recently tried recovery areas. Backtracking is explicitly permitted. A chosen goal is committed for up to 4,000 ms, with progress checks and occupancy-aware guidance. Reaching it can include a pause for scent plus one monster period. A stable newly opened exit route cancels recovery early when the downhill next step is safe.
 
 If conservative planning fails, the planner tries a relaxed interpretation of uncertain threats. If that also fails, emergency selection scores unoccupied candidates by estimated time before contact, exit distance and local degree. The benchmark records escapes, captures and unfinished games separately.
+
+### Tactical forecast and limits of optimality
+
+For the source cell the physical arrival bound is zero. Otherwise let $d$ be its capped corridor distance, $\delta$ the remaining delay to the next move and $\tau$ the fastest legal step period. A monster needs its first action and at least $d-1$ further moves. Therefore $T_{earliest}\ge\delta+(d-1)\tau$. Using $d=r+1$ outside the local ball preserves the lower bound. With $d=4$, $\delta=126$ and High’s $\tau=107$ the result is 447 ms. A reach bound that expires early is conservative for the solver. An exact arrival also depends on occupancy, notice, duties and new observations.
+
+The beam considers wait plus four cardinal edges in 40 ms layers. Width is 64 and depth is 12 or 18. First it rejects conservative conflicts, then it may try relaxed scoring. A goal candidate survives truncation, but two paths reaching the same cell at the same depth may incur different future reversal costs because they have different parents. Merging them loses optimal substructure for that reduced state. Width truncation can also discard the only eventual escape. With no monsters, the solver follows the exact terrain gradient and this objection disappears. With moving monsters, use replay tests and cohort outcomes to evaluate behavior.

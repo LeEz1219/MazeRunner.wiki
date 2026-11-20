@@ -1,10 +1,10 @@
 # Playing your first maze
 
-[[MazeRunner V5.4.3c wiki|Home]]
+[[MazeRunner V5.4.4 wiki|Home]]
 
 Choose Medium, keep the default width of 31 and height of 21, and select **Start**. The knight begins by the left entrance. Reach the green exit on the right without stepping onto a monster. The board stays still until your first successful move or until you enable auto-solve. To learn the controls at your own pace, set the monster count to zero.
 
-![Default setup](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/setup.png)
+![Default setup](https://raw.githubusercontent.com/LeEz1219/MazeRunner/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/setup.png)
 
 | Input | Action |
 |---|---|
@@ -15,10 +15,10 @@ Choose Medium, keep the default width of 31 and height of 21, and select **Start
 | Tab, Shift+Tab, Enter | Navigate the setup controls and activate the selection. |
 | Q or Quit | Exit the application. |
 
-**Read the HUD.** A red count shows hunting monsters. An orange search count appears when none is hunting. The Director readout shows menace (M0–M100), cumulative radio broadcasts and the radio footprint in rows × columns. BACKSTAGE means the pack is withholding radio while an eligible monster disengages. You can still be heard or caught. A small amber diamond beside a searching monster points into the corridor it is checking. A normal colored route avoids presently occupied cells. An amber route crosses a monster or uses basic terrain guidance because the weighted route is blocked. Monsters can move before you reach a highlighted cell.
+**Read the HUD.** A red count shows hunting monsters. An orange search count appears when none is hunting. The Director readout shows menace (M0–M100), cumulative radio broadcasts and the radio footprint in rows × columns. BACKSTAGE means the pack is withholding radio while a lead, and sometimes a supporting hunter, disengages. You can still be heard or caught. A small amber diamond beside a searching monster points into the corridor it is checking. A normal colored route avoids presently occupied cells. An amber route crosses a monster or uses basic terrain guidance because the weighted route is blocked. Monsters can move before you reach a highlighted cell.
 
-**Reading a pursuit.** On High, first contact requires two monster actions with the knight visible three to six cells down an open corridor. A confirmed charge can follow at one to six cells and check again from a corner. A patrolling or hunting monster pauses on first notice. The amber directional diamond appears during searching. A held move repeats every 120 ms, while a High charge takes 107 ms per cell.
+**Reading a pursuit.** On High, first contact requires two monster actions with the knight visible three to six cells down an open corridor. A confirmed charge can follow at one to six cells and check again from a corner. A patrolling or hunting monster pauses on first notice. The amber directional diamond identifies the arm a searching investigator chose. An arm can be worth a glance because it leads toward a clue, opens into a long corridor, or contains a learned alcove. On Low and Medium a look alone cannot detect the knight down that arm. A held move repeats every 120 ms, while a High charge takes 107 ms per cell.
 
 **Choose a map.** Small is 33×33, Standard is 63×63 and Large is 101×101. The default rectangular setup is separate from those presets. You can edit either dimension from 5 to 501 and request zero to ten monsters. Even dimensions round upward to odd values. Losing window focus pauses the game. Resume explicitly when you return.
 
-![Game viewport](https://raw.githubusercontent.com/LeEz1219/MazeRunner/cd9ca537a0c08c793293b7ac67ea43e4c788a636/artifacts/screenshots/game.png)
+![Game viewport](https://raw.githubusercontent.com/LeEz1219/MazeRunner/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/game.png)

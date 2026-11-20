@@ -1,6 +1,110 @@
 # Redesigning the artwork and interface
 
-[[MazeRunner V5.4.3c wiki|Home]]
+[[MazeRunner v5.4.4 wiki|Home]]
+
+For the current renderer, deliver a transparent 20×20 master and indexed rows for a character, seven masks per bitmap glyph, logical UI bounds for controls and numeric face colors for stone. Work from the handoff table below. The later sections describe the engine work that richer texture or model proposals would require.
+
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/03-Graphics-Design.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp)
+
+## Figma production handoff
+
+A contributor can replace any shipped sprite or glyph by delivering its indexed grid. Walls and menus are drawn by C++ from numeric specifications. The game opens no artwork directory at startup. Choose the deliverable in this table before drawing so that the artist and integrator agree on what can actually ship in v5.4.4.
+
+| Asset | Designer delivers | Developer integration point |
+|---|---|---|
+| Knight, exit and ten monsters | Editable Figma components, 20×20 transparent master PNGs at 1×, matching 20-line indexed text grids | Replace the corresponding static `PixelSprite` initializer. Keep registry IDs, compile the existing static assertions and check the render fixture. |
+| Stone cap, bevels and sides | Annotated tile drawing, neutral-color swatches and numeric material recipe in JSON or CSV | Apply the numbers in `build_wall_mesh` and `WALL_HEIGHT`. The mesh bakes colors into vertices. |
+| Setup, HUD and dialogs | Editable logical-size frames, button/field state variants and a table of bounds, colors, text scale and alignment | Translate bounds to `UiState::widgets`, text/panels to `UiRenderer`, then replay input and render tests. |
+| Bitmap font | 5×7 masters and seven row masks per character in a text or JSON table | Update `ui_glyph`; preserve the metrics used by the text measurement and drawing functions. |
+| Proposed painted textures, animation sheets or models | Separate design exploration with dimensions, pivots, sampling and target states | Requires an engine feature. Current shaders take positions and colors; neither PNG, SVG, TTF nor a model file is loaded by the shipped program. |
+
+### Build the character masters
+
+Create three pages named **Masters**, **State previews** and **Handoff** in the Figma file. On Masters, make a 20×20 **frame** for each asset, disable its background fill, enable clipping and set a square layout grid of one pixel. Put the frame and child rectangles on integer coordinates. Use 1×1 filled rectangles or merged rectangles of the same color, with no strokes, blur, shadows or fractional transforms. Turn on the pixel grid when zoomed in. A larger presentation frame can display a scaled instance; export the original master. [Figma zoom and pixel grid](https://help.figma.com/hc/en-us/articles/360041065034-Adjust-your-zoom-and-view-options)
+
+Name the masters `knight`, `exit`, `goblin`, `demon`, `wraith`, `skeleton`, `slime`, `bat`, `spider`, `stone-golem`, `evil-eye` and `mushroom`. Use top-to-bottom rows and left-to-right columns, indices 0–19. Compare to the current master before shifting the baseline. In world units the box is 0.88 cells wide, centered on the cell’s horizontal midpoint, with the foot line at row-coordinate +0.82. Bottom-row pixels have zero local height. An off-center new pose will jump horizontally when mirrored. The renderer applies mirroring, bobbing and hover, so deliver one canonical facing per asset for the current build. Distinguish a bat from a wraith and a golem from a slime first by their outer contour at 1×.
+
+Use named sRGB color styles corresponding to the palette below. Values are an interchange convention, computed by rounding 255 times each normalized source channel to the nearest integer, ties up. They describe the *input* PNG. Rendered screenshots include projection, state cues and compositing, so sampling a screenshot is a poor way to recover a master. Keep a separate layer called **E / state-sensitive eyes**. Use the roaming eye swatch in the master. On the preview page switch just those pixels to orange for Searching and red for Hunting. Reserve regular `Y` for permanent yellow details. Any empty pixel must have alpha zero; every drawn pixel must have alpha 255.
+
+| Material | sRGB | Material | sRGB |
+|---|---|---|---|
+| `K` | `#0B0D11` | `S` | `#4A596E` |
+| `L` | `#DBEBF7` | `W` | `#F0DEAB` |
+| `Y` | `#FFD46E` | `A` | `#D19430` |
+| `B` | `#3066DE` | `R` | `#F53036` |
+| `r` | `#8C0F1F` | `T` | `#733B1F` |
+| `G` | `#66C745` | `g` | `#2B6321` |
+| `P` | `#B54AC4` | `p` | `#5C1C6E` |
+| `C` | `#52BAD6` | `D` | `#245782` |
+| `E` | `#FFD43B` | `E / Searching` | `#FF851A` |
+| `E / Hunting` | `#FF1F14` | `.` | `transparent` |
+
+In Figma select each master frame, add a **PNG / 1×** export setting and export with its frame name. Verify that the file is really 20×20 RGBA, transparent outside the figure, at the intended sRGB values. Exporting only the visible layer group can trim the transparent border and change the pivot. Keep state variants and enlarged inspection images in a separate preview directory. The integrator needs the editable Figma file or shared source, the canonical PNGs and the indexed rows below. A flattened PDF of the board is suitable for comments only. [Figma static export](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma) · [Export settings and color profiles](https://help.figma.com/hc/en-us/articles/13402894554519-Export-formats-and-settings-for-static-designs)
+
+### Convert a master into a source-ready sprite
+
+An indexed master is plain UTF-8 text with exactly 20 lines of 20 ASCII symbols, with no commas, indentation or row numbers. A dot is transparent. As a check, consecutive empty rows still contain 20 dots each. The following optional handoff helper converts the canonical PNG to a C++ initializer body. It uses Python 3 and Pillow on the designer’s or integrator’s machine. It reports the offending coordinate on partial alpha or an off-palette pixel, and it preserves `E` as a semantic material. The game build itself has no Pillow dependency.
+
+```python
+import sys
+from PIL import Image
+
+# The keys match the source sprite alphabet. E is the roaming eye color.
+swatches = {"K": "0B0D11", "S": "4A596E", "L": "DBEBF7", "W": "F0DEAB",
+            "Y": "FFD46E", "A": "D19430", "B": "3066DE", "R": "F53036",
+            "r": "8C0F1F", "T": "733B1F", "G": "66C745", "g": "2B6321",
+            "P": "B54AC4", "p": "5C1C6E", "C": "52BAD6", "D": "245782",
+            "E": "FFD43B"}
+decode = {bytes.fromhex(value): key for key, value in swatches.items()}
+
+with Image.open(sys.argv[1]) as image:
+    if image.format != "PNG" or image.size != (20, 20):
+        raise ValueError("Expected a 20 by 20 PNG master")
+    pixels = image.convert("RGBA")
+    rows = []
+    for y in range(20):
+        row = []
+        for x in range(20):
+            red, green, blue, alpha = pixels.getpixel((x, y))
+            rgb = bytes((red, green, blue))
+            if alpha == 0:
+                row.append(".")
+            elif alpha == 255 and rgb in decode:
+                row.append(decode[rgb])
+            else:
+                raise ValueError(f"Unexpected RGBA at ({x}, {y}): {(red, green, blue, alpha)}")
+        rows.append("".join(row))
+for row in rows:
+    print(f'    "{row}",')
+```
+
+For example, save the snippet as `sprite_rows.py` and run `python3 sprite_rows.py goblin.png`. Paste the twenty quoted rows between the existing initializer braces for `GOBLIN_SPRITE`. Build, then compare the roaming, searching, hunting and mirrored poses against the monster roster image. An eye that stays yellow in Hunting was probably mapped to `Y`; a creature that shifts sideways on turning usually lost padding. Compile-time row validation catches wrong dimensions and unknown symbols. The state-rendering fixture catches mistakes that still use legal symbols. [Roster fixture](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/monsters.png) · [Render tests](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/tests/render_tests.cpp)
+
+### Specify stone and floor materials
+
+Draw one annotated orthographic cap, four exposed sides and a three-tile corner viewed with the game camera. Include a second frame showing the simplified large-map version at fit zoom. Use a repeatable base-gray range. In the shipping recipe the unsigned hash of the cell index contributes a four-bit value $h$ and base gray is $0.36+0.004h$. The top cap uses 1.18 times that gray. Small-map bevels use directional multipliers. Hidden shared sides emit no quads. A recommendation to change the north bevel should therefore identify the correct face and numeric value; a single baked lighting bitmap cannot describe that edit.
+
+```json
+{
+  "height_cells": 0.38, "bevel_inset_cells": 0.035, "shoulder_drop_cells": 0.045,
+  "detailed_max_board_cells": 15000,
+  "gray_base": 0.36, "grain_step": 0.004, "cap_multiplier": 1.18,
+  "bevel": {"north": 1.42, "east": 0.85, "south": 0.78, "west": 1.25},
+  "side": {"north": 0.85, "east": 0.52, "south": 0.57, "west": 0.76}
+}
+```
+
+This example records the current material in a designer-readable form. Hand over proposed changes in a similarly labeled `stone-style.json` and mark the affected faces in the Figma frame. The developer applies them in C++. For a future texture-loader proposal, a useful proof asset is a seamless 32×32 opaque sRGB PNG for the top, with separate side family, a 3×3 repeat preview and orientation labels. Those dimensions are a proposed design contract. Paint the tile edges to match, specify nearest-neighbor sampling, and decide with the renderer developer whether face tint multiplies the painted color. UVs, texture storage and sampler state are prerequisites for displaying it.
+
+### Hand off the interface and font
+
+Start a 1000×760 logical frame. Reconstruct Setup, Loading, Playing/HUD, Paused and both Result outcomes from the reference captures. Build button and numeric-field components with default, focus, pressed and disabled variants; also draw the invalid-value state and the pre-first-move hint. For each interactive control export a table with its existing widget ID, parent screen, top-left logical coordinates, width, height, text scale, alignment and focus order. Use actual production labels, including the longest radio footprint, counters and the numeric version string. Present read-only panels and clickable controls as separate layers so engineers can map them to their owners. Overlay each proposed hit rectangle on the visible button to catch alignment errors.
+
+Test the composition in an 800×600 minimum-size frame, a wide frame and a portrait frame. For a framebuffer of size $W,H$, UI scale is $s=\min(W/1000,H/760)$ and the content offset is $((W-1000s)/2,(H-760s)/2)$. Use centered, uniform scale in these preview instances. At 1600×900, $s=900/760$ and the side margins are about 208 pixels each. Include a 2× framebuffer preview of one button with the same logical hit target, plus a zoomed-out HUD over a 101×101 map. A HUD label that passes on a blank canvas may disappear over bright wall tops. [Setup](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/setup.png) · [Portrait](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/setup-portrait.png) · [High-zoom view](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/zoom.png)
+
+For the font, use a frame of five columns by seven rows for each supported glyph. Keep the sixth advance column empty. Deliver rows as seven integers 0–31, top first, with the leftmost pixel as bit 4. For example the current capital A is `[14,17,17,31,17,17,17]`; its crossbar 31 fills all five columns. Include A–Z, digits, the punctuation handled by `ui_glyph`, space, the question-mark fallback and the supported lowercase suffix letters. Supply a proof reading `BACKSTAGE M100`, `V5.4.4` and `21X25`, at actual text scale. A TTF can accompany a concept board, but replacing the runtime font needs these masks or a separate font rasterization feature.
+
+Before sign-off, run the build and offscreen render/app suites. Compare the monster roster, zoom, setup-wide, setup-small and HUD captures. Look for a mismatched eye role, trimmed pivot, white seam, invisible scan direction, clipped glyph, or control whose click area disagrees with its visible frame. For a purely visual edit, repeat a fixed headless run and compare its simulation outcome and counters. [Build, reproduction and screenshot catalogue](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/04-Build-Test-and-Reproduce.md)
 
 ## Redesign path A: keep the single-file art pipeline
 
@@ -14,25 +118,25 @@ For UI rearrangement, change rectangles in `UiState::widgets` and matching descr
 
 | Desired edit | Primary source location | Related constraints |
 |---|---|---|
-| Knight or exit drawing | [Knight sprite](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2619), [Exit sprite](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2751) | 20 rows × 20 symbols; shared palette |
-| Ten monster drawings | [Monster sprites](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2631) onward | Keep registry pointers and stable IDs |
-| Registry names/hover flags | [Appearance registry](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2770) | Hover is cosmetic; registry size must cover max count |
-| Sprite validation | [Sprite validation](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2791) | Add new palette symbols here as well as color mapping |
-| Wall style | [Wall mesh](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2826) | Static upload, exposed faces, large-map policy |
-| Sprite and eye colors | [Palette](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2870) | Global effect across all art using a symbol |
-| World sprite size/anchor | [Sprite placement](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2895) | Camera-facing construction and wall occlusion |
-| Camera fit/tilt/zoom | [Projection](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2927) | Projection and sprite orientation must agree |
-| Route colors/thickness | [Route overlay](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L2958) | Preserve monster-free/amber semantics |
-| Widget rectangles and labels | [Widgets](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3050) | Shared hit testing and keyboard order |
-| Font shapes | [Bitmap glyphs](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3175) | Seven rows, five bits; text metrics elsewhere |
-| Menu palette and layout | [UI geometry](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3389) | Labels, panels, and widgets need coordinated spacing |
-| HUD text and counters | [HUD](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3470) | Keep start prompt and counters clear of the HUD buttons |
-| Junction scan diamond | [World drawing](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L3324) | Keep its direction legible and let the scan deadline control visibility. |
-| Difficulty balance | [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/cd9ca537a0c08c793293b7ac67ea43e4c788a636/src/mazerunnerV5.4.3c.cpp#L131) | Re-run the calibration script after any change |
+| Knight or exit drawing | [Knight sprite](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2714), [Exit sprite](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2846) | 20 rows × 20 symbols; shared palette |
+| Ten monster drawings | [Monster sprites](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2726) onward | Keep registry pointers and stable IDs |
+| Registry names/hover flags | [Appearance registry](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2865) | Hover is cosmetic; registry size must cover max count |
+| Sprite validation | [Sprite validation](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2886) | Add new palette symbols here as well as color mapping |
+| Wall style | [Wall mesh](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2921) | Static upload, exposed faces, large-map policy |
+| Sprite and eye colors | [Palette](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2965) | Global effect across all art using a symbol |
+| World sprite size/anchor | [Sprite placement](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L2990) | Camera-facing construction and wall occlusion |
+| Camera fit/tilt/zoom | [Projection](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3022) | Projection and sprite orientation must agree |
+| Route colors/thickness | [Route overlay](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3053) | Preserve monster-free/amber semantics |
+| Widget rectangles and labels | [Widgets](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3145) | Shared hit testing and keyboard order |
+| Font shapes | [Bitmap glyphs](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3270) | Seven rows, five bits; text metrics elsewhere |
+| Menu palette and layout | [UI geometry](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3484) | Labels, panels, and widgets need coordinated spacing |
+| HUD text and counters | [HUD](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3565) | Keep start prompt and counters clear of the HUD buttons |
+| Junction scan diamond | [World drawing](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L3419) | Keep its direction legible and let the scan deadline control visibility. |
+| Difficulty balance | [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp#L131) | Re-run the calibration script after any change |
 
 ## Redesign path B: external texture sprites and richer animation
 
-An external sprite sheet would let a designer iterate in an image editor without rewriting C++ strings. This is a **proposed extension**, not a loader already present in V5.4.3c. A concrete initial asset contract could preserve 20×20 logical frames, transparent RGBA backgrounds, a documented foot pivot, and named clips for idle, walk, hunting, and searching. A separate manifest would map the ten stable appearance IDs to sheet regions and frame timings. Larger source art is also possible, but the logical world footprint must be chosen explicitly rather than inferred from image dimensions.
+An external sprite sheet would let a designer iterate in an image editor without rewriting C++ strings. This is a **proposed extension**, not a loader already present in V5.4.4. A concrete initial asset contract could preserve 20×20 logical frames, transparent RGBA backgrounds, a documented foot pivot, and named clips for idle, walk, hunting, and searching. A separate manifest would map the ten stable appearance IDs to sheet regions and frame timings. Larger source art is also possible, but the logical world footprint must be chosen explicitly rather than inferred from image dimensions.
 
 Engineering work would include image decoding, texture lifetime ownership, UV coordinates in the vertex format, a texture sampler in the shader, atlas rectangles, and an asset-location policy. Nearest-neighbor sampling would preserve crisp pixel edges. Atlas gutters and careful UV boundaries would avoid neighboring-frame bleed. Transparent texels could be discarded for hard-edged pixel art while retaining depth writes; translucent effects would require an intentional blend/depth-order policy. Color-space handling should be consistent across images and vertex colors rather than relying on incidental driver defaults.
 
