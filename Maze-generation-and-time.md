@@ -4,7 +4,7 @@
 
 A connected maze can have many loops and still offer only one escape. The generator certifies routes between the two relevant cells. The construction, proof and fallback bound below explain what a successful generation guarantees before monsters spawn.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
 
 ## Architecture and game rules
 
@@ -14,7 +14,7 @@ The player must reach the exit without occupying a monster's cell. Terrain is a 
 
 The setup permits **0–10 monsters** and dimensions **5–501** per axis. Even dimensions round upward to odd numbers. Width and height can differ. The presets are **Small 33×33**, **Standard 63×63**, and **Large 101×101**. The initial editable defaults are **31×21 with five monsters and Medium difficulty**; Standard is a selectable preset, not the initial form value. Form settings remain available during the application's lifetime but are not saved to a configuration file. Manual moves are ignored while automatic solving is enabled; turn it off with G or the HUD toggle before taking control. Pressing a movement key moves at once; holding it repeats the move after 220 ms and then every 120 ms. These repeats are driven by the maze's simulation clock, not by the operating system's key-repeat events.
 
-![Large preset selected](https://raw.githubusercontent.com/LeEz1219/MazeRunner/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/preset-101.png)
+![Large preset selected](https://raw.githubusercontent.com/LeEz1219/MazeRunner/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/preset-101.png)
 
 ### Simulation time and event order
 

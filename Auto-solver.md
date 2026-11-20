@@ -4,7 +4,7 @@
 
 The automatic player sees the board and monster positions and forecasts a short prefix of their actions. The v5.4.4 rollout includes both retreaters’ private route copies and junction scans. The 447 ms High example explains how a gait change can invalidate an apparently safe move.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/src/mazerunnerV5.4.4.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
 
 ## Automatic player AI
 
@@ -21,9 +21,9 @@ Guidance is a weighted shortest-path field from the exit, computed with Dial's b
 
 For a step from v into u, the candidate cost is `1 + entry_penalty(u) + distance[u]`. Relaxation stores the successor u that achieved this value. Simply choosing the neighbor with the lowest remaining distance can hide the cost of entering that neighbor and draw a route through a monster. The overlay follows the stored chain all the way to the exit. An occupied route or the fallback for a disconnected weighted field is amber. With zero monsters a downhill terrain step is sufficient. Tactical decisions may wait, retreat or take another branch.
 
-![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/hud.png)
+![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/hud.png)
 
-The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace on the [[Director|Director]] page uses seed 26. [HUD capture](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/a9802d27079a2ca8de4de189a3d8e33fedb02417/artifacts/results/director-relief.log)
+The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace on the [[Director|Director]] page uses seed 26. [HUD capture](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/director-relief.log)
 
 ### Tactical forecast and beam search
 
