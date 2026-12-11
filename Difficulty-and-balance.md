@@ -1,10 +1,10 @@
 # Difficulty and measured escape rates
 
-[[MazeRunner v5.4.4 wiki|Home]]
+[[MazeRunner v5.4.5|Home]]
 
 Compare escape counts within one board size, monster count and time budget. Each calibration percentage pools two maps with five monsters. The ten-monster presets and the fresh-seed holdout are separate cohorts. Below are all 4,740 games grouped by experimental condition.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/02-AI-Design-Deepdive.md) · [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/core/Difficulty.hpp) · [Benchmark runner](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/scripts/run_calibration.py)
 
 ## Exact difficulty parameters
 
@@ -68,4 +68,6 @@ The release benchmark covers 4,740 deterministic auto-solver games. Five-monster
 | holdout | 31 × 31 | 5 | High | 84/200 | 112 | 4 | 42.0% [35.4%, 48.9%] |
 | setup-holdout | 21 × 31 | 5 | Medium | 144/200 | 53 | 3 | 72.0% [65.4%, 77.8%] |
 
-Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/calibration.json)
+The [paired replay study](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/replay-comparison.json) compares v5.4.5 with v5.4.4 separately from balance calibration. It checks terrain, actor samples, route overlays, Director metrics, verbose events and end states. Matching escape rates alone would miss a changed pursuit that ended in the same capture.
+
+Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/calibration.json)

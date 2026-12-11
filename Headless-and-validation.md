@@ -1,35 +1,36 @@
 # Headless simulation, tests and reproduction
 
-[[MazeRunner v5.4.4 wiki|Home]]
+[[MazeRunner v5.4.5|Home]]
 
 Run the 21×31 Medium seed-26 case to see physical withdrawal in a complete game. For a smaller behavioral fixture, run the portable suite, which checks a clue-directed junction scan, simultaneous retreat continuations and isolation between live and predicted routes. Scope, seeds and expected outcomes follow.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/04-Build-Test-and-Reproduce.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/04-Build-Test-and-Reproduce.md) · [CLI](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/cli/Simulation.cpp) · [Replay probe](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/replay_probe.cpp) · [Ubuntu validation on main](https://github.com/LeEz1219/MazeRunner/actions/runs/48882382365)
 
 ## Build and use headless simulation
 
-A headless executable runs the same maze, monster, director, and auto-player logic without a window. It needs no GLFW/GLEW headers or graphics linkage because `MAZERUNNER_HEADLESS` removes those sections. Use it for reproducible experiments, automated tests, or machines without a display. `--simulate` enables auto-solving at time zero, which also releases the monsters, so play starts immediately.
+A headless executable runs the same maze, monster, director, and auto-player logic without a window. It needs no GLFW/GLEW headers or graphics linkage because the command links only the CLI and simulation and defines `MAZERUNNER_HEADLESS` for dispatch. Use it for reproducible experiments, automated tests, or machines without a display. `--simulate` enables auto-solving at time zero, which also releases the monsters, so play starts immediately.
 
 ### Ubuntu/Linux
 
 From the package root after creating `build`:
 
 ```bash
-g++ src/mazerunnerV5.4.4.cpp -o build/maze-headless -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -DMAZERUNNER_HEADLESS -pthread
+g++ -Isrc src/main.cpp src/core/*.cpp src/maze/*.cpp src/simulation/*.cpp src/ai/*.cpp src/solver/*.cpp src/cli/*.cpp -o build/maze-headless -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -DMAZERUNNER_HEADLESS -pthread
 ./build/maze-headless --simulate 33 33 5 42 60000 --difficulty medium --quiet
 ```
 
 ### Apple Silicon macOS
 
 ```bash
-clang++ src/mazerunnerV5.4.4.cpp -o build/maze-headless -std=c++17 -O2 -DNDEBUG -arch arm64 -Wall -Wextra -Wpedantic -DMAZERUNNER_HEADLESS -pthread
+clang++ -Isrc src/main.cpp src/core/*.cpp src/maze/*.cpp src/simulation/*.cpp src/ai/*.cpp src/solver/*.cpp src/cli/*.cpp -o build/maze-headless -std=c++17 -O2 -DNDEBUG -arch arm64 -Wall -Wextra -Wpedantic -DMAZERUNNER_HEADLESS -pthread
 ./build/maze-headless --simulate 33 33 5 42 60000 --difficulty medium --quiet
 ```
 
 ### Windows CMD, with the UCRT64 PATH already selected
 
 ```bat
-g++ src\mazerunnerV5.4.4.cpp -o build\maze-headless.exe -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -DMAZERUNNER_HEADLESS -pthread
+(echo src/main.cpp& for %D in (core maze simulation ai solver cli) do @for %F in (src\%D\*.cpp) do @echo src/%D/%~nxF) > build\headless.rsp
+g++ -Isrc @build\headless.rsp -o build\maze-headless.exe -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Wpedantic -DMAZERUNNER_HEADLESS -pthread
 build\maze-headless.exe --simulate 33 33 5 42 60000 --difficulty medium --quiet
 ```
 
@@ -100,7 +101,7 @@ python3 scripts/run_cmake_validation.py
 python3 scripts/run_calibration.py
 ```
 
-The calibration runner builds a fresh optimized headless binary. Its defaults run 2,400 balance games, 540 ten-monster preset games, 400 default-setup games and 1,400 fresh-seed holdouts. `--seeds`, `--preset-seeds`, and `--holdout-seeds` control the row counts for a local experiment. `--jobs` limits simultaneous processes. The raw CSV is ordered by cohort, map, difficulty and seed even with multiple workers. Time ceilings and partial runs appear explicitly in the data. [Raw CSV](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/calibration-runs.csv) · [Aggregate JSON](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/calibration.json)
+The calibration runner builds a fresh optimized headless binary. Its defaults run 2,400 balance games, 540 ten-monster preset games, 400 default-setup games and 1,400 fresh-seed holdouts. `--seeds`, `--preset-seeds`, and `--holdout-seeds` control the row counts for a local experiment. `--jobs` limits simultaneous processes. The raw CSV is ordered by cohort, map, difficulty and seed even with multiple workers. Time ceilings and partial runs appear explicitly in the data. [Raw CSV](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/calibration-runs.csv) · [Aggregate JSON](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/calibration.json)
 
 An explicit compiler can be selected with `--compiler g++`. If the local compiler/runtime cannot support the sanitizer configuration, `--skip-sanitizers` records that check as skipped. A skipped sanitizer is not equivalent to the bundled successful sanitizer result. The runner and its environment-report wording are intended for Linux; use the manual portable commands in the next section on macOS/Windows.
 
@@ -111,11 +112,11 @@ The graphics harness requests a real offscreen desktop-OpenGL core context via M
 | Stage | Coverage and output |
 |---|---|
 | Headless compilation/help | C++17, `-O2`, `-Wall -Wextra -Wpedantic -Werror -pthread`; real CLI help |
-| Full portable regressions | `ui_tests.cpp` includes the previous suites and the stalker fixtures, earlier director, weighted-overlay and hearing regressions, and release-label glyph coverage |
+| Full portable regressions | Nine separately selectable suites, including sector privacy and frame partition checks |
 | Director traces | First report on 63×63 and a complete Medium relief/recovery cycle on the default rectangle |
 | Sanitized regressions | Same suite with `-O1 -g -fsanitize=address,undefined` |
 | Preset/profile smoke matrix | Sizes 33/63/101 × Low/Medium/High; ten monsters, seed 42, 1,000 ms; each case run twice |
-| Graphical syntax | Full source syntax using declaration-only test headers; no native GLFW/GLEW link claim |
+| Graphical syntax | Desktop entry, callbacks and GL renderer syntax using declaration-only test headers; no native GLFW/GLEW link claim |
 | Real-GL renderer | Shader compile/link, wall/actor visibility and palette, aspect, zoom, minimized targets, all ten variants, 501×501 mesh, screenshots |
 | Application integration | Production `GameApplication`/callbacks with injected window data and real GL; loading, settings transfer, focus/pause, replay, results, failures, cleanup |
 
@@ -125,73 +126,78 @@ The sanitizer run sets `ASAN_OPTIONS=detect_leaks=0` and `UBSAN_OPTIONS=halt_on_
 
 | Test file | What to inspect or extend |
 |---|---|
-| [feedback_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/feedback_tests.cpp) | Start grace, hearing range, roam/hunt/search transitions, approximate hints, waits and invalid movement, full overlays, route diversity (with an independent A* oracle), core regressions, terminal logs |
-| [director_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/director_tests.cpp) | Bounded waits, committed retreats, alternate-branch backtracking, hint privacy/expansion, relief recovery, no relief for an idle player, event partitioning |
-| [difficulty_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/difficulty_tests.cpp) | Parsing/profile values, frozen-until-start monsters, exact movement/scent/report timings, all director profiles, exhaustive small-graph diversity checks, per-profile invariants |
-| [v542_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/v542_tests.cpp) | Retained start grace, searching, interceptors, corridor sight, timing-aware blocking, generation fallback, terrain guard and searching-eye tests |
-| [v543a_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/v543a_tests.cpp) | Radio delivery beyond hearing, quantized privacy and cooldowns, scent expiry and fallback, relief cycles, guard release/cap, weighted path detour and hearing through corridors |
-| [visual_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/visual_tests.cpp) | Wall/sprite geometry, camera projection, silhouette uniqueness, inclusion of gameplay/profile regressions |
-| [stalker_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/stalker_tests.cpp) | Checks paired retreat paths and forecast isolation, directional scan decisions, the pending-notice 447 ms bound, open and cut-open sector circuits, interrupted hunts, hidden-cell equivalence, failed local alcove inspections, pack jobs and replay timing. |
-| [ui_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/ui_tests.cpp) | Release-label glyphs, 33/63/101 presets, dimensions/count validation, pointer and keyboard focus, DPI transform, transitions; top-level portable runner |
-| [render_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/render_tests.cpp) | Real offscreen draw/readback, screenshot fixtures, actual shaders, sprite visibility, scan-marker direction and expiry, large-map mesh |
-| [app_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/app_tests.cpp) | Injected production callbacks, async loading, pauses, Esc never quitting, hold-to-move timing and release, replay seeding, real-GL UI/world composition, error recovery |
-| [egl_test_context.h](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/egl_test_context.h) | Offscreen application-test context creation and destruction |
+| [regressions.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/regressions.cpp) | Select a single suite or run all nine. Check approximate radio sectors up to 501×501. |
+| [feedback_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/feedback_tests.cpp) | Start grace, hearing range, roam/hunt/search transitions, approximate hints, waits and invalid movement, full overlays, route diversity (with an independent A* oracle), core regressions, terminal logs |
+| [director_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/director_tests.cpp) | Bounded waits, committed retreats, alternate-branch backtracking, hint privacy/expansion, relief recovery, no relief for an idle player, event partitioning |
+| [difficulty_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/difficulty_tests.cpp) | Parsing/profile values, frozen-until-start monsters, exact movement/scent/report timings, all director profiles, exhaustive small-graph diversity checks, per-profile invariants |
+| [v542_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/v542_tests.cpp) | Retained start grace, searching, interceptors, corridor sight, timing-aware blocking, generation fallback, terrain guard and searching-eye tests |
+| [v543a_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/v543a_tests.cpp) | Radio delivery beyond hearing, quantized privacy and cooldowns, scent expiry and fallback, relief cycles, guard release/cap, weighted path detour and hearing through corridors |
+| [visual_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/visual_tests.cpp) | Wall/sprite geometry, camera projection, silhouette uniqueness, inclusion of gameplay/profile regressions |
+| [stalker_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/stalker_tests.cpp) | Checks paired retreat paths and forecast isolation, directional scan decisions, the pending-notice 447 ms bound, open and cut-open sector circuits, interrupted hunts, hidden-cell equivalence, failed local alcove inspections, pack jobs and replay timing. |
+| [ui_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/ui_tests.cpp) | Release-label glyphs, 33/63/101 presets, dimensions/count validation, pointer and keyboard focus, DPI transform, transitions; top-level portable runner |
+| [render_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/render_tests.cpp) | Real offscreen draw/readback, screenshot fixtures, actual shaders, sprite visibility, scan-marker direction and expiry, large-map mesh |
+| [app_tests.cpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/app_tests.cpp) | Injected production callbacks, async loading, pauses, Esc never quitting, hold-to-move timing and release, replay seeding, real-GL UI/world composition, error recovery |
+| [egl_test_context.h](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/egl_test_context.h) | Offscreen application-test context creation and destruction |
 
-Tests include the production `.cpp` with macros that remove its normal `main` or selected window-startup sections. Compile the specified test entry point **alone**; do not also append the production `.cpp` to that test compile command, or duplicate definitions will result. Helper test files are included transitively and are not all standalone executables.
+The regression runner links individual test translation units. Shared fixtures are declared in [Tests.hpp](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/Tests.hpp). Run all suites with `build/regressions` or pass one name such as `radio`, `director`, `visual` or `stalker`. Desktop startup and the production entry point are separate compilation units so tests need no source inclusion macros.
+
+### Reproduce the cross-version comparison
+
+From a full Git checkout on Linux with Python 3.9+ and GCC, run the following. The command pins the reference commit and checks its SHA-256 before compiling.
+
+```bash
+python3 scripts/compare_replays.py --jobs 5 --output artifacts/results/replay-comparison.json
+```
+
+For a ZIP or shallow checkout supply `--reference path/to/mazerunnerV5.4.4.cpp` from [the reference revision](https://github.com/LeEz1219/MazeRunner/blob/913fce2024cc9df77da5c0508649aa8a723d3cbf/src/mazerunnerV5.4.4.cpp). Use `--seeds 2` for a quick local experiment and omit `--output` to keep release evidence intact. The full comparison uses seeds 1–100 for every size (33, 63, 101), difficulty and monster count (0, 1, 5, 10), up to 60 simulated seconds. Twelve extra cases exercise 5×5, 21×31, even 32×62 inputs and 501×501 on each difficulty. The maximum-size cases run for five seconds.
+
+The [probe](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/replay_probe.cpp) records initial terrain and spawns, samples state every 40 simulated ms and hashes the full verbose event stream. Each case compares outcome, elapsed game time, successful moves, actor intentions and timing, overlays, Director pressure and learning, plus event fingerprints. The script exits nonzero on any mismatch and includes up to ten examples. These are sampled observations and hashes, not a proof over every possible input. The same compiler and standard library must build both sides. Timings include process startup and tracing, and concurrent durations overlap. Use them to flag possible regressions for investigation.
 
 ### Reproduce a withdrawal and a junction scan
 
 Use the default five-monster Medium setup with seed 8 and press G. At 12.400 simulated seconds the HUD reads `BACKSTAGE M57 | RADIO 2 | 21X25`. The retreating actor has taken its first step. Backstage ends at 13.600 s. For a complete replay ending in escape use seed 26 below.
 
-For an isolated check, `test_suspicion_scan` in the portable suite arranges a lead at a known junction, verifies one pause, then advances one monster period and checks a physical step. `test_scan_marker` in the EGL suite compares the left and right diamond on a rendered monster and checks its disappearance at expiry. Run `ctest --test-dir build/cmake -R '^(gameplay-and-ui|render-egl)$' --output-on-failure` on an EGL-enabled build. [Portable fixtures](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/stalker_tests.cpp) · [Rendering fixture](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/render_tests.cpp)
+For an isolated check, `test_suspicion_scan` in the portable suite arranges a lead at a known junction, verifies one pause, then advances one monster period and checks a physical step. `test_scan_marker` in the EGL suite compares the left and right diamond on a rendered monster and checks its disappearance at expiry. Run `ctest --test-dir build/cmake -R '^(regression-stalker|render-egl)$' --output-on-failure` on an EGL-enabled build. [Portable fixtures](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/stalker_tests.cpp) · [Rendering fixture](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/render_tests.cpp)
 
 ## Manual portable tests on macOS and Windows
 
 These commands compile the same core suite without the Linux-specific EGL harness. They are provided for local execution; there are no bundled macOS/Windows result logs claiming they passed.
 
-### macOS, from the package root
+### macOS with Apple Silicon
 
 ```bash
-mkdir -p build
-clang++ tests/ui_tests.cpp -o build/regressions -std=c++17 -O2 -arch arm64 -Wall -Wextra -Wpedantic -pthread
-./build/regressions
+cmake -S . -B build/portable -DCMAKE_OSX_ARCHITECTURES=arm64 -DMAZERUNNER_BUILD_GRAPHICS=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build/portable --parallel
+ctest --test-dir build/portable --output-on-failure
 ```
 
-If supported by the installed Apple toolchain, a separate sanitizer run is:
+For a sanitizer run configure a separate Debug directory with `-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"`, build and repeat CTest.
 
-```bash
-clang++ tests/ui_tests.cpp -o build/regressions-asan -std=c++17 -O1 -g -arch arm64 -fsanitize=address,undefined -pthread
-ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 ./build/regressions-asan
-```
-
-Record the compiler version and command output with the result. This tests the headless simulation/UI model and geometry helpers, not a Cocoa window or Retina rendering. Perform the native desktop checklist as well.
-
-### Windows CMD, after selecting UCRT64 PATH
+### Windows CMD with the UCRT64 tools selected
 
 ```bat
-if not exist build mkdir build
-g++ tests\ui_tests.cpp -o build\regressions.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -pthread
-build\regressions.exe
+cmake -S . -B build/portable -G Ninja -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe -DMAZERUNNER_BUILD_GRAPHICS=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build/portable --parallel
+ctest --test-dir build/portable --output-on-failure
 ```
 
-Use the same compiler-runtime DLL search path as for the game. The Linux sanitizer and EGL instructions are not presented as supported native Windows steps. A Windows debugging/sanitizer setup requires validation of that specific toolchain's support.
-
-## Recorded V5.4.4 results
+## Recorded V5.4.5 results
 
 | Evidence | Recorded result |
 |---|---|
-| [Direct runner](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/validation-summary.json) | All 32 recorded commands passed, including two director scenarios. Logs contain exact arguments, return codes and timings. |
-| [Portable regressions](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/gameplay-and-ui.log) | Gameplay, settings, director, route, graphics geometry and UI passed. Counts printed by nested suites include earlier assertions. Stalker fixtures check actual duties, memory, physical movement, sensor privacy and replay timing. |
-| [ASan/UBSan](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/sanitizers.log) | Same portable suite passed with address and undefined-behavior instrumentation. Leak detection was disabled. |
-| [Application](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/app.log) | Real GL drawing, injected GLFW events, stale key cancellation, time partitioning, async generation and error recovery passed. “Injected generation failure” is the intentional recovery fixture. |
-| [Rendering](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/render.log) | OpenGL 4.5 core, Mesa llvmpipe. Real shader compilation, geometry, depth, aspect ratio, all ten appearances, zoom and maximum-size mesh passed. |
-| [Ubuntu CTest](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/cmake/validation.json) | Release graphical and headless builds, 13/13 tests. The build and CTest logs accompany the record. |
-| [Seed-by-seed games](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/calibration-runs.csv) | 4,740 rows with map, seed, profile, result, simulated time and move count. |
-| [Documentation coverage](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/documentation-coverage.json) | All 194 named functions and entry points linked to their definitions with purpose and rationale. |
+| [Direct runner](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/validation-summary.json) | All 32 recorded commands passed, including two director scenarios. Logs contain exact arguments, return codes and timings. |
+| [Portable regressions](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/gameplay-and-ui.log) | All nine suites passed with 5,991,628 assertions. Counts are per suite. |
+| [ASan/UBSan](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/sanitizers.log) | Same portable suite passed with address and undefined-behavior instrumentation. Leak detection was disabled. |
+| [Application](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/app.log) | Real GL drawing, injected GLFW events, stale key cancellation, time partitioning, async generation and error recovery passed. “Injected generation failure” is the intentional recovery fixture. |
+| [Rendering](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/render.log) | OpenGL 4.5 core, Mesa llvmpipe. Real shader compilation, geometry, depth, aspect ratio, all ten appearances, zoom and maximum-size mesh passed. |
+| [Ubuntu CTest](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/cmake/validation.json) | Graphical and headless Release builds with warnings as errors. All 21 cases passed on Ubuntu 24.04. [Run and artifact identifiers](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/ubuntu-ci.json) |
+| [Seed-by-seed games](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/calibration-runs.csv) | 4,740 rows with map, seed, profile, result, simulated time and move count. |
+| [Paired replays](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/replay-comparison.json) | 3,612 identical pairs, 7,224 executions on the same toolchain. |
+| [Documentation coverage](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/documentation-coverage.json) | All 198 indexed functions and special members linked to their definitions with purpose and rationale. |
 
 ### Reproduce the two director examples
 
-From the root, first run the headless direct build or `python3 scripts/run_validation.py --core`. The runner places the CLI at `build/maze-headless`. With CMake use `build/cmake/bin/maze-headless` for the build directory in the [[CMake build instructions|Building-the-game]].
+From the root, first run the headless direct build or `python3 scripts/run_validation.py --core`. The runner places the CLI at `build/maze-headless`. With CMake use `build/cmake/bin/maze-headless` for the build directory in section 2.
 
 ```bash
 ./build/maze-headless --simulate 63 63 5 42 50 --difficulty medium
@@ -208,7 +214,7 @@ At 40 ms all five remote monsters receive the first radio sector and one takes t
 | 29.400 s | Sustained escape from confinement restores normal clue precision. |
 | 30.800 s | The solver escapes after 330 moves. The pack recorded nine withdrawal steps and four junction scans. |
 
-[First report](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/director-radio.log) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/director-relief.log)
+[First report](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/director-radio.log) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/director-relief.log)
 
 ### Exact preset smoke outcomes
 
@@ -228,4 +234,6 @@ Every entry uses ten monsters and seed 42. Two invocations produced identical st
 
 ### Escape rate and seed protocol
 
-The two five-monster square calibration maps produced Low 748/800 (93.50%), Medium 532/800 (66.50%), High 262/800 (32.75%). The rectangular Medium setup escaped in 264/400 runs on seeds 401–800 and 144/200 on seeds 1201–1400. The ten-monster presets use a 120-second ceiling. [Per-map results](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/02-AI-Design-Deepdive.md) · [Benchmark runner](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/scripts/run_calibration.py)
+The two five-monster square calibration maps produced Low 748/800 (93.50%), Medium 532/800 (66.50%), High 262/800 (32.75%). The rectangular Medium setup escaped in 264/400 runs on seeds 401–800 and 144/200 on seeds 1201–1400. The ten-monster presets use a 120-second ceiling. [Per-map results](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/02-AI-Design-Deepdive.md) · [Benchmark runner](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/scripts/run_calibration.py)
+
+For capture fixtures and packaging instructions, see [[Screenshots and troubleshooting|Screenshots-and-troubleshooting]].

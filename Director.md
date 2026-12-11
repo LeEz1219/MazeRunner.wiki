@@ -1,10 +1,20 @@
 # Director radio, menace and withdrawal
 
-[[MazeRunner v5.4.4 wiki|Home]]
+[[MazeRunner v5.4.5|Home]]
 
-In v5.4.4 a second hunter can withdraw if the lead remains on retreat and pressure persists. Each retreat leg increases corridor separation from that actor’s evidence. Follow the sample-by-sample menace rule below to see why an order can be delayed by sight or result in a hold. The seed-26 timeline gives an encounter you can replay.
+The Director uses the true player cell to choose a sector. Its radio sends a rectangle and a revision. On a large maze that lets a distant patrol investigate even when no monster can hear the player. When pressure rises, the Director can widen the rectangle, delay the next report or suspend radio during withdrawal. The monster must still find the player.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/02-AI-Design-Deepdive.md) · [Versioned source](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/src/mazerunnerV5.4.4.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/02-AI-Design-Deepdive.md) · [Radio delivery](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ai/DirectorRadio.cpp) · [Sector construction](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ai/RadioPolicy.cpp) · [Pacing](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ai/EncounterPacing.cpp)
+
+## Trace the first report
+
+Run this from the repository root after building the simulator.
+
+```bash
+./build/cmake/bin/maze-headless --simulate 63 63 5 42 50 --difficulty medium
+```
+
+At 40 ms the first successful step produces a report covering rows 0–16 and columns 0–16. All five remote monsters receive it, zero have local sound evidence and one leads the investigation. [Recorded trace](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/director-radio.log) · [Same-sector decision test](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/v543a_tests.cpp#L113) · [Sector tests up to 501×501](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/regressions.cpp)
 
 ## Overwatch/director intensity control
 
@@ -26,7 +36,7 @@ Recovery requires that confinement end, the minimum hold elapse and the recovery
 | 29.400 s | Sustained escape from confinement restores normal clue precision. |
 | 30.800 s | The solver escapes after 330 moves. The pack recorded nine withdrawal steps and four junction scans. |
 
-A wider clue can give the player time to get past a choke. The outcome depends on where monsters are and which walkable targets they choose. [Complete event trace](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/results/director-relief.log)
+A wider clue can give the player time to get past a choke. The outcome depends on where monsters are and which walkable targets they choose. [Complete event trace](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/director-relief.log)
 
 ### Menace, retreat geometry and reservations
 
@@ -36,4 +46,4 @@ Entry at 76 opens an episode, releases Cutters and gives priority to the investi
 
 **Outward-step invariant.** Fix a retreat anchor $a$ and let $D_a$ be its full BFS field. The planner admits $u\to v$ only when $D_a(v)=D_a(u)+1$, omitting the exit, teammates, reserved moves and other retreat routes when constructing the leg. Induction gives $D_a(v_k)=D_a(v_0)+k$ after $k$ steps, so the leg is simple and never turns toward that evidence. At most ten edges are retained. Length is ranked first. Later legs break ties with $k+D_{exit}(v_k)-D_{exit}(v_0)$ and a two-point dead-end penalty; the opening primary leg uses just the penalty for ties. The distance difference is bounded by $k$, so the detour term ranges from 0 on an exit geodesic to $2k$ going straight away. A new clue or blocked next step can force replanning. No legal outward edge means holding still. The proof is relative to a fixed clue, not to an independently moving player.
 
-Movement batches start with every occupied cell reserved. Each accepted new cell is added before processing the next actor. Induction shows no two actors end in the same cell, and the original reservation also forbids a head-on swap. The rotating order distributes first choice over time but cannot guarantee progress at every bottleneck. A retreat planner receives either the live pack or the forecast copy and reserves its teammates’ future legs in that same world. The tests verify two concurrent retreats and that a speculative rollout consumes neither live route. [Regression fixtures](https://github.com/LeEz1219/MazeRunner/blob/9df9a782b2b1cee44bfbc24fc5824f49819ca360/tests/stalker_tests.cpp)
+Movement batches start with every occupied cell reserved. Each accepted new cell is added before processing the next actor. Induction shows no two actors end in the same cell, and the original reservation also forbids a head-on swap. The rotating order distributes first choice over time but cannot guarantee progress at every bottleneck. A retreat planner receives either the live pack or the forecast copy and reserves its teammates’ future legs in that same world. The tests verify two concurrent retreats and that a speculative rollout consumes neither live route. [Regression fixtures](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/tests/stalker_tests.cpp)

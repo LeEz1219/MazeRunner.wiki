@@ -1,10 +1,10 @@
 # Playing your first maze
 
-[[MazeRunner V5.4.4 wiki|Home]]
+[[MazeRunner v5.4.5|Home]]
 
-Choose Medium, keep the default width of 31 and height of 21, and select **Start**. The knight begins by the left entrance. Reach the green exit on the right without stepping onto a monster. The board stays still until your first successful move or until you enable auto-solve. To learn the controls at your own pace, set the monster count to zero.
+Choose Medium, keep the default width of 31 and height of 21, and select **Enter the Maze**. The knight begins by the left entrance. Reach the green exit on the right without stepping onto a monster. The board stays still until your first successful move or until you enable auto-solve. To learn the controls at your own pace, set the monster count to zero.
 
-![Default setup](https://raw.githubusercontent.com/LeEz1219/MazeRunner/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/setup.png)
+![Default setup](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/screenshots/setup.png)
 
 | Input | Action |
 |---|---|
@@ -21,4 +21,4 @@ Choose Medium, keep the default width of 31 and height of 21, and select **Start
 
 **Choose a map.** Small is 33×33, Standard is 63×63 and Large is 101×101. The default rectangular setup is separate from those presets. You can edit either dimension from 5 to 501 and request zero to ten monsters. Even dimensions round upward to odd values. Losing window focus pauses the game. Resume explicitly when you return.
 
-![Game viewport](https://raw.githubusercontent.com/LeEz1219/MazeRunner/9df9a782b2b1cee44bfbc24fc5824f49819ca360/artifacts/screenshots/game.png)
+![Game viewport](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/screenshots/game.png)
