@@ -21,7 +21,7 @@ The [[Director]] knows where the player is. Its intermittent radio reports give 
 - [[Auto-solver, backtracking and the route overlay|Auto-solver]]
 - [[Difficulty and measured escape rates|Difficulty-and-balance]]
 - [[Graphics, sprites and UI design|Graphics-and-UI]]
-- [[Redesigning the artwork and interface|Redesigning-the-game]]
+- [[Figma redesign brief and deliverables|Redesigning-the-game]]
 - [[Source architecture and extension points|Source-architecture]]
 - [[Build on Ubuntu, Apple Silicon or Windows CMD|Building-the-game]]
 - [[Headless simulation, tests and reproduction|Headless-and-validation]]
@@ -33,11 +33,11 @@ The [[Director]] knows where the player is. Its intermittent radio reports give 
 
 [AI design deep dive](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/02-AI-Design-Deepdive.md) covers the generator, monster, pack, Director and automatic player. Its proofs cover route diversity, BFS distance fields, weighted guidance, outward retreat and conservative reach. Each bound states its assumptions.
 
-[Graphics design and Figma handoff](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/03-Graphics-Design.md) specifies the 20×20 actor masters, eye material, 5×7 glyph masks, wall recipe and UI coordinate system. It includes a checked converter from a transparent PNG to source rows.
+[Graphics design and Figma handoff](https://github.com/LeEz1219/MazeRunner/blob/ec0e51b2e16884c36595acb2dbc3029bcfa08d9d/03-Graphics-Design.md) specifies the 20×20 actor masters, eye material, 5×7 glyph masks, wall recipe and UI coordinate system. It includes a checked converter from a transparent PNG to source rows.
 
 [Build, test and reproduce](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/04-Build-Test-and-Reproduce.md) contains the native build commands, screenshot fixtures, calibration protocol and package checks.
 
-For a first art contribution, try the [[one-pixel goblin exercise|Redesigning-the-game]]. The existing starter still matches the twelve actor drawings. [Editable Figma starter ZIP](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/design/MazeRunner-v5.4.4-Figma-starter.zip)
+**Designers** can follow the [[complete Figma brief|Redesigning-the-game]] for the ten screen previews, twelve character and exit drawings, and four review boards. [Download the Figma starter pack](https://raw.githubusercontent.com/LeEz1219/MazeRunner/ec0e51b2e16884c36595acb2dbc3029bcfa08d9d/design/MazeRunner-v5.4.5-Figma-starter.zip).
 
 ## Release evidence
 
@@ -50,4 +50,4 @@ For a first art contribution, try the [[one-pixel goblin exercise|Redesigning-th
 
 Interactive GLFW startup and native Windows and macOS builds remain unverified.
 
-[Ubuntu validation on main](https://github.com/LeEz1219/MazeRunner/actions/runs/48882382365) · [Download the v5.4.5 developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/dist/MazeRunner-V5.4.5-Documentation-and-Validation.zip) · [Release commit](https://github.com/LeEz1219/MazeRunner/commit/12f459fbf84a66f20c0f169e0b44db1ac39d10ea)
+[Ubuntu validation on main](https://github.com/LeEz1219/MazeRunner/actions/runs/48882382365) · [Download the v5.4.5 developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/ec0e51b2e16884c36595acb2dbc3029bcfa08d9d/dist/MazeRunner-V5.4.5-Documentation-and-Validation.zip) · [Release commit](https://github.com/LeEz1219/MazeRunner/commit/12f459fbf84a66f20c0f169e0b44db1ac39d10ea)

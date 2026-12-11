@@ -2,9 +2,11 @@
 
 [[MazeRunner v5.4.5|Home]]
 
-The knight, exit and ten monster masters are 20×20 indexed images drawn as camera-facing colored geometry. The amber scan marker shows the chosen corridor, while eye color communicates sensory state. For exact Figma export settings, palette bytes and a converter, see [[Redesigning the artwork|Redesigning-the-game]].
+**Redrawing the game in Figma?** Open the [[complete Figma brief|Redesigning-the-game]] for the screen list, character colors, dimensions and export checklist. [Download the Figma starter pack](https://raw.githubusercontent.com/LeEz1219/MazeRunner/ec0e51b2e16884c36595acb2dbc3029bcfa08d9d/design/MazeRunner-v5.4.5-Figma-starter.zip). Unzip it and open **OPEN-FIRST.html**.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/03-Graphics-Design.md) · [Sprites](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/graphics/Sprites.hpp) · [Renderer](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/graphics/Renderer.cpp) · [UI controls](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ui/UiState.cpp) · [HUD](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ui/UiRenderer.cpp)
+The reference below explains how the developer puts your artwork into the game.
+
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/ec0e51b2e16884c36595acb2dbc3029bcfa08d9d/03-Graphics-Design.md) · [Sprites](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/graphics/Sprites.hpp) · [Renderer](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/graphics/Renderer.cpp) · [UI controls](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ui/UiState.cpp) · [HUD](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/ui/UiRenderer.cpp)
 
 ## Existing graphics implementation
 
@@ -98,5 +100,3 @@ stateDiagram-v2
 Generation runs on a worker that owns its captured configuration and creates only the CPU-side Maze. The loading screen is presented before that work starts. Once the future is ready, the main thread constructs the OpenGL renderer and installs both objects. Every GL object must be created and destroyed while its context remains current. A future designer change that loads GPU assets on the generation worker would violate the present threading model unless a deliberate shared-context strategy were added.
 
 The embedded bitmap font stores seven five-bit rows per glyph. Most labels uppercase their input. The version passes a case-preserving option and supplies lowercase `a`, `b` and `c` glyphs, for historical suffixes. The current version string is `V5.4.5`. An unsupported character renders as a question mark. Advance is six pixels times scale and text positions are manually chosen. Test new labels at narrow and high-DPI sizes and keep them clear of the HUD controls.
-
-Start with the [[visual design philosophy and junior Figma exercise|Redesigning-the-game]], then try a one-pixel change to the goblin ear. [Editable Figma starter ZIP](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/design/MazeRunner-v5.4.4-Figma-starter.zip)

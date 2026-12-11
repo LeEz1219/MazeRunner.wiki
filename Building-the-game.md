@@ -4,7 +4,7 @@
 
 Build from the full checkout or developer kit with CMake 3.20 or newer and a C++17 compiler. The executable is `mazerunnerV5.4.5`. Use a fresh build directory when upgrading from the single-file release. Ubuntu CI built both targets. The macOS and Windows instructions still need native verification.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/04-Build-Test-and-Reproduce.md) · [Download the v5.4.5 developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/dist/MazeRunner-V5.4.5-Documentation-and-Validation.zip) · [CMake targets](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/CMakeLists.txt) · [[Source map|Source-architecture]]
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/04-Build-Test-and-Reproduce.md) · [Download the v5.4.5 developer kit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/ec0e51b2e16884c36595acb2dbc3029bcfa08d9d/dist/MazeRunner-V5.4.5-Documentation-and-Validation.zip) · [CMake targets](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/CMakeLists.txt) · [[Source map|Source-architecture]]
 
 ## CMake build on all three platforms
 
