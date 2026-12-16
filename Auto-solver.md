@@ -1,10 +1,10 @@
 # Auto-solver, backtracking and the route overlay
 
-[[MazeRunner v5.4.5|Home]]
+[[MazeRunner v5.4.6|Home]]
 
-The automatic player sees the board and monster positions and forecasts a short prefix of their actions. The v5.4.5 rollout includes both retreaters’ private route copies and junction scans. The 447 ms High example explains how a gait change can invalidate an apparently safe move.
+The automatic player sees the board and monster positions and forecasts a short prefix of their actions. The v5.4.6 rollout includes both retreaters’ private route copies and junction scans. The 447 ms High example explains how a gait change can invalidate an apparently safe move.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/02-AI-Design-Deepdive.md) · [Planner](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/solver/RoutePlanner.cpp) · [Weighted guidance](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/solver/RouteGuidance.cpp) · [Forecast](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/solver/ThreatForecast.cpp) · [Recovery](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/src/solver/Recovery.cpp)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/02-AI-Design-Deepdive.md) · [Planner](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/solver/RoutePlanner.cpp) · [Weighted guidance](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/solver/RouteGuidance.cpp) · [Forecast](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/solver/ThreatForecast.cpp) · [Recovery](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/solver/Recovery.cpp)
 
 ## Automatic player AI
 
@@ -21,9 +21,9 @@ Guidance is a weighted shortest-path field from the exit, computed with Dial's b
 
 For a step from v into u, the candidate cost is `1 + entry_penalty(u) + distance[u]`. Relaxation stores the successor u that achieved this value. Simply choosing the neighbor with the lowest remaining distance can hide the cost of entering that neighbor and draw a route through a monster. The overlay follows the stored chain all the way to the exit. An occupied route or the fallback for a disconnected weighted field is amber. With zero monsters a downhill terrain step is sufficient. Tactical decisions may wait, retreat or take another branch.
 
-![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/screenshots/hud.png)
+![Medium HUD during an investigator withdrawal](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/screenshots/hud.png)
 
-The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace on the [[Director page|Director]] uses seed 26. [HUD capture](https://raw.githubusercontent.com/LeEz1219/MazeRunner/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/12f459fbf84a66f20c0f169e0b44db1ac39d10ea/artifacts/results/director-relief.log)
+The HUD capture uses seed 8 at 12.400 seconds, while the lead is taking its first physical withdrawal step. The full escape trace on the [[Director page|Director]] uses seed 26. [HUD capture](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/screenshots/hud.png) · [Encounter trace](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/results/director-relief.log)
 
 ### Tactical forecast and beam search
 
