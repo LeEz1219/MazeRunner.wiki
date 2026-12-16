@@ -4,7 +4,7 @@
 
 Compare escape counts within one board size, monster count and time budget. Each calibration percentage pools two maps with five monsters. The ten-monster presets and the fresh-seed holdout are separate cohorts. Below are all 4,740 games grouped by experimental condition.
 
-[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/02-AI-Design-Deepdive.md) · [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/core/Difficulty.hpp) · [Benchmark runner](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/scripts/run_calibration.py)
+[Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/02-AI-Design-Deepdive.md) · [Difficulty profiles](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/src/core/Difficulty.hpp) · [Benchmark runner](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/scripts/run_calibration.py)
 
 ## Exact difficulty parameters
 
@@ -68,6 +68,6 @@ The release benchmark covers 4,740 deterministic auto-solver games. Five-monster
 | holdout | 31 × 31 | 5 | High | 84/200 | 112 | 4 | 42.0% [35.4%, 48.9%] |
 | setup-holdout | 21 × 31 | 5 | Medium | 144/200 | 53 | 3 | 72.0% [65.4%, 77.8%] |
 
-The [paired replay study](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/results/replay-comparison.json) compares v5.4.6 with v5.4.4 separately from balance calibration. It checks terrain, actor samples, route overlays, Director metrics, verbose events and end states. Matching escape rates alone would miss a changed pursuit that ended in the same capture.
+The [paired replay study](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/artifacts/results/replay-comparison.json) compares v5.4.6 with v5.4.4 separately from balance calibration. It checks terrain, actor samples, route overlays, Director metrics, verbose events and end states. Matching escape rates alone would miss a changed pursuit that ended in the same capture.
 
-Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/results/calibration.json)
+Every game has an outcome, seed, simulated duration and step count. [Per-game CSV](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/artifacts/results/calibration-runs.csv) · [Summary and intervals](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/artifacts/results/calibration.json)

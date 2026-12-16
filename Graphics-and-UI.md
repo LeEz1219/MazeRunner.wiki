@@ -1,10 +1,10 @@
 # Graphics, sprites and UI design
 
-[[MazeRunner V5.4.6|Home]] · [Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/03-Graphics-Design.md) · [[Figma handoff|Redesigning-the-game]] · [[Source architecture|Source-architecture]]
+[[MazeRunner V5.4.6|Home]] · [Full repository guide](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/03-Graphics-Design.md) · [[Figma handoff|Redesigning-the-game]] · [[Source architecture|Source-architecture]]
 
-**Drawing the characters?** [Download the Figma starter pack](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/design/MazeRunner-v5.4.6-Figma-starter.zip) and open **OPEN-FIRST.html**. The [[complete design brief|Redesigning-the-game]] covers dimensions, color swatches, foot placement, the ten UI layouts and the final ZIP. For one edit, send a transparent 20 × 20 PNG and a link to its editable frame. The optional .fig path needs all ten named monster frames at once.
+**Character artwork.** [Download the Figma starter pack](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c26d69e9c053ceff5fc3d155f334ee46727acddc/design/MazeRunner-v5.4.6-Figma-starter.zip) · The offline guide is **OPEN-FIRST.html**. The [[complete design brief|Redesigning-the-game]] covers dimensions, color swatches, foot placement, the ten UI layouts and the final ZIP. For one edit, the designer sends a transparent 20 × 20 PNG and a link to its editable frame. The optional .fig path needs all ten named monster frames at once.
 
-![Updated monster roster](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/art/Roster.png)
+![Updated monster roster](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c26d69e9c053ceff5fc3d155f334ee46727acddc/art/Roster.png)
 
 ## 1. Existing graphics implementation
 
@@ -18,7 +18,7 @@ For grids above 15,000 total cells, the renderer omits small cap bevels while re
 
 ### Pixel actors are billboards, not 3D character models
 
-The knight, exit, and ten monsters use **20×20** material grids. [MonsterArt](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/graphics/MonsterArt.hpp) exposes [compiled defaults](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/graphics/EmbeddedSprites.hpp) or validated replacements. [Sprites.hpp](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/graphics/Sprites.hpp) keeps spawn order and hover flags stable. Every opaque pixel becomes one quad, or six triangle vertices. Dots emit no geometry. A camera-facing plane keeps the pixel image legible in the tilted world. This construction supports depth occlusion against walls without loading a texture or using alpha blending.
+The knight, exit, and ten monsters use **20×20** material grids. [MonsterArt](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/src/graphics/MonsterArt.hpp) exposes [compiled defaults](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/src/graphics/EmbeddedSprites.hpp) or validated replacements. [Sprites.hpp](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/src/graphics/Sprites.hpp) keeps spawn order and hover flags stable. Every opaque pixel becomes one quad, or six triangle vertices. Dots emit no geometry. A camera-facing plane keeps the pixel image legible in the tilted world. This construction supports depth occlusion against walls without loading a texture or using alpha blending.
 
 One pixel is 0.044 cells wide, giving a sprite a nominal 0.88-cell width. Sprites are horizontally mirrored after left/right movement. The knight has a brief step bob and a blue octagonal ground ring. Wraith, Bat, and Evil eye receive a small sinusoidal hover. **Eye pixels show monster state: gold while roaming, red while hunting, orange while searching.** These animations are visual offsets based on simulation time; they do not interpolate actor collision positions or introduce animated sprite frames.
 
@@ -37,7 +37,7 @@ After the world pass the renderer projects a searching or hunting actor to scree
 | 8 | Evil eye | `EVIL_EYE_SPRITE` | Yes |
 | 9 | Mushroom | `MUSHROOM_SPRITE` | No |
 
-![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/artifacts/screenshots/monsters.png)
+![Arranged rendering fixture displaying all ten monsters, knight, and exit](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c26d69e9c053ceff5fc3d155f334ee46727acddc/artifacts/screenshots/monsters.png)
 
 The arranged gallery places every appearance where it can be inspected; it is not a naturally generated gameplay encounter. The render test also removes each monster in turn and checks that its absence changes visible pixels, helping detect hidden or missing variants.
 
@@ -78,7 +78,7 @@ The UI is custom immediate geometry over a **1000×760 logical canvas**. `UiTran
 
 **Esc never quits.** It pauses and resumes play, and on the result screen it returns to setup. On the setup screen it leaves a numeric field (focusing Start) and otherwise does nothing; during loading it is ignored. Quitting is explicit, through Q or the QUIT button. V5.4.1 quit immediately on Esc from setup, even while a field was being edited.
 
-The HUD shows difficulty, elapsed time and steps, plus the Director phase, menace (`M0`–`M100`), cumulative radio count and radio footprint in rows × columns. During withdrawal, `BACKSTAGE` takes the place of the normal or relief label. A widened footprint can remain visible during backstage. Nonzero SEARCH and HUNT counts can appear together. The bottom strip pairs the words with their two shapes. Before the first input it shows “MOVE OR PRESS G TO START”. Keep the phase and radio labels legible at the smallest supported viewport.
+The HUD shows difficulty, elapsed time and steps, plus the Director phase, menace (`M0`–`M100`), cumulative radio count and radio footprint in rows × columns. During withdrawal, `BACKSTAGE` takes the place of the normal or relief label. A widened footprint can remain visible during backstage. Nonzero SEARCH and HUNT counts can appear together. The bottom strip pairs the words with their two shapes. Before the first input it shows “MOVE OR PRESS G TO START”. The developer should keep the phase and radio labels legible at the smallest supported viewport.
 
 ```mermaid
 stateDiagram-v2
@@ -101,7 +101,7 @@ The embedded bitmap font stores seven five-bit rows per glyph. Most labels upper
 
 ### Preview and approve artwork
 
-Build the [Ubuntu desktop target](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/04-Build-Test-and-Reproduce.md#2-cmake-build-on-all-three-platforms) first. Run the following from the directory containing `CMakeLists.txt`. Use the executable under `build/cmake/bin` for this CMake recipe. The direct compiler recipe places it under `build`.
+The following examples assume a completed [Ubuntu desktop build](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/04-Build-Test-and-Reproduce.md#2-cmake-build-on-all-three-platforms). The developer runs them from the folder containing `CMakeLists.txt`. CMake places the executable under `build/cmake/bin` and direct GCC places it under `build`.
 
 ```bash
 game=./build/cmake/bin/mazerunnerV5.4.6
@@ -124,15 +124,15 @@ An explicit path wins over `MAZERUNNER_ART` and automatic discovery of `assets/s
 | Decision | Preview | Strict review |
 |---|---|---|
 | Set membership | One or more files. Missing or invalid slots retain defaults. A duplicate tries SVG before PNG. | All ten monsters, knight and exit optional. Unknown art names, duplicates and errors reject the set. The header generator requires all twelve. |
-| Pixel policy | PNG or SVG up to 1 MiB each. Uniform integer PNG blocks up to 8× can be reduced. A close RGB color can snap within two levels per channel. | Export 1× at exact palette values. Corrections such as scaling, color rounding, state eyes or conflicting layer IDs fail. |
-| Recognition | Check body, transparent space and monster eyes. Placement and silhouette warnings are visible. | Check bottom rows in the designer table. Mean occupied column must be within 0.5 of 9.5, or 1.0 for the knight. Every monster pair must differ in at least 32 occupied versus empty cells. |
+| Pixel policy | PNG or SVG up to 1 MiB each. Uniform integer PNG blocks up to 8× can be reduced. A close RGB color can snap within two levels per channel. | The developer should export 1× at exact palette values. Corrections such as scaling, color rounding, state eyes or conflicting layer IDs fail. |
+| Recognition | The loader checks the body, transparent space and monster eyes. Placement and silhouette warnings are visible. | Bottom rows must match the designer table. Mean occupied column must be within 0.5 of 9.5, or 1.0 for the knight. Every monster pair must differ in at least 32 occupied versus empty cells. |
 | Result | Gameplay can use good slots even after a rejection. The checker returns failure for reported errors even if fallback succeeds. | Review failures publish no replacement catalog. A clean checker run prints accepted grids and exits successfully. |
 
-SVG supports aligned rectangles, orthogonal polygons and straight M/L/H/V/Z contours, simple transforms, inherited fills, material IDs and rectangular user-space clips. Export PNG for complex paths, CSS, filters or unsupported effects. The optional offline reader accepts a ZIP with a `canvas.fig` Kiwi snapshot. It reconstructs named rectangle frames in memory. Private format changes can require an importer update. [Reader and schema notice](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/art/NOTICE.txt)
+SVG supports aligned rectangles, orthogonal polygons and straight M/L/H/V/Z contours, simple transforms, inherited fills, material IDs and rectangular user-space clips. The developer should export PNG for complex paths, CSS, filters or unsupported effects. The optional offline reader accepts a ZIP with a `canvas.fig` Kiwi snapshot. It reconstructs named rectangle frames in memory. Private format changes can require an importer update. [Reader and schema notice](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/art/NOTICE.txt)
 
 ### Promote approved exports to the compiled default
 
-Keep one approved drawing per slot in [design/masters](https://github.com/LeEz1219/MazeRunner/tree/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/design/masters/). If a PNG replaces an SVG there, remove the superseded file. Preserve the reference fixtures under `art` for comparison. The generator uses the compiled strict checker, writes [EmbeddedSprites.hpp](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/graphics/EmbeddedSprites.hpp) atomically and keeps the release binary self-contained.
+The developer should keep one approved drawing per slot in [design/masters](https://github.com/LeEz1219/MazeRunner/tree/c26d69e9c053ceff5fc3d155f334ee46727acddc/design/masters/). If a PNG replaces an SVG there, the developer removes the superseded file. The developer should preserve the reference fixtures under `art` for comparison. The generator uses the compiled strict checker, writes [EmbeddedSprites.hpp](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/src/graphics/EmbeddedSprites.hpp) atomically and keeps the release binary self-contained.
 
 ```bash
 cmake --build build/cmake --target generate-art
@@ -141,30 +141,30 @@ cmake --build build/cmake --target check-art
 ctest --test-dir build/cmake --output-on-failure
 ```
 
-Review the changed grids and compare screenshots using the same seed. A runtime override leaves the executable and approved masters untouched.
+The developer can review the changed grids and compare screenshots using the same seed. A runtime override leaves the executable and approved masters untouched.
 
 ## 7. Validation workflow for visual changes
 
-Begin with a reproducible seed and unchanged dimensions, count, difficulty, compiler, and standard library. Compare headless simulation outputs before and after edits, excluding measured host compute time. An art-only edit should not change the simulation state or consume additional simulation randomness. Run the portable regression suite for sprite validity, geometry/camera invariants, all profiles, pack coordination, clue privacy, learned search choices, the release-label glyphs, and UI state. The EGL suite compares the horizontal positions of the scan diamond for left and right gazes and checks that the pixels disappear at expiry. Then run the real-GL render and injected-application suites on Linux (both run under CTest when EGL is available) and inspect the generated PNGs. A gameplay or balance change should also re-run `scripts/run_calibration.py`.
+A controlled comparison starts with a reproducible seed and unchanged dimensions, count, difficulty, compiler, and standard library. The developer can compare headless simulation outputs before and after edits, excluding measured host compute time. An art-only edit should not change the simulation state or consume additional simulation randomness. The portable regression suite checks sprite validity, geometry/camera invariants, all profiles, pack coordination, clue privacy, learned search choices, the release-label glyphs, and UI state. The EGL suite compares the horizontal positions of the scan diamond for left and right gazes and checks that the pixels disappear at expiry. On Linux with EGL, CTest runs the real-GL render and injected-application suites. The tester inspects the resulting PNGs. A gameplay or balance change should also re-run `scripts/run_calibration.py`.
 
-Use the gallery to check that all ten appearances are distinct and visible, then inspect a naturally generated crowded map. Review whole-map and zoomed views, amber and cycling routes, player overlap/occlusion, the green exit, the start prompt and hunting/searching counters, invalid setup fields, keyboard focus, pause, and results. Rerun native-window checks on each intended release platform: offscreen rendering cannot establish native DPI behavior, compositor behavior, actual keyboard mappings, or macOS/Windows driver compatibility.
+The gallery lets the developer check that all ten appearances are distinct and visible, then inspect a naturally generated crowded map. The developer can review whole-map and zoomed views, amber and cycling routes, player overlap/occlusion, the green exit, the start prompt and hunting/searching counters, invalid setup fields, keyboard focus, pause, and results. The developer should rerun native-window checks on each intended release platform: offscreen rendering cannot establish native DPI behavior, compositor behavior, actual keyboard mappings, or macOS/Windows driver compatibility.
 
-For new assets or shader effects, extend tests around the changed contract rather than weakening old assertions until everything passes. A deliberate palette redesign may require updating pixel-color expectations, but depth ordering, missing actors, map aspect, input hit areas, source gameplay behavior, and GPU cleanup should remain verifiable. Store the chosen screenshots with seed/configuration and capture method so they remain useful references rather than undocumented pictures.
+For new assets or shader effects, the developer extends tests around the changed contract rather than weakening old assertions until everything passes. A deliberate palette redesign may require updating pixel-color expectations, but depth ordering, missing actors, map aspect, input hit areas, source gameplay behavior, and GPU cleanup should remain verifiable. The developer should store the chosen screenshots with seed/configuration and capture method so they remain useful references rather than undocumented pictures.
 
 ## 8. Figma collaboration roadmap
 
 ### 8.1 Shipped in V5.4.6 · approved sources and generation
 
-Twelve [masters](https://github.com/LeEz1219/MazeRunner/tree/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/design/masters/), a [palette reference](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/design/palette.json) and [generator](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/scripts/import_art.py) make changes reviewable. CI runs `check-art` and checks for an obsolete header. The [designer pack](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/design/MazeRunner-v5.4.6-Figma-starter.zip) includes the ten layout guides, editable defaults, captured views and two local Figma examples.
+Twelve [masters](https://github.com/LeEz1219/MazeRunner/tree/c26d69e9c053ceff5fc3d155f334ee46727acddc/design/masters/), a [palette reference](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/design/palette.json) and [generator](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/scripts/import_art.py) make changes reviewable. CI runs `check-art` and checks for an obsolete header. The [designer pack](https://raw.githubusercontent.com/LeEz1219/MazeRunner/c26d69e9c053ceff5fc3d155f334ee46727acddc/design/MazeRunner-v5.4.6-Figma-starter.zip) includes the ten layout guides, editable defaults, captured views and two local Figma examples.
 
 ### 8.2 Shipped · layer names and paint
 
-The [SVG parser](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/src/art/Svg.cpp) reads material IDs and inherited paint. A mismatch gives precedence to the named layer in preview and fails strict checks. The PNG route relies on pixel values. The optional .fig route reads frame geometry and solid paint.
+The [SVG parser](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/src/art/Svg.cpp) reads material IDs and inherited paint. A mismatch gives precedence to the named layer in preview and fails strict checks. The PNG route relies on pixel values. The optional .fig route reads frame geometry and solid paint.
 
 ### 8.3 Shipped · rendered review
 
-[Artwork CI](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/.github/workflows/art.yml) builds both configurations. With the direct reader enabled, [the comparison](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/scripts/check_art.py) renders the built-ins, approved SVGs, reference .fig, PNG and SVG sets, alternate drawings and edited goblin. A useful future addition would be a downloadable before-and-after contact sheet for each design review.
+[Artwork CI](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/.github/workflows/art.yml) builds both configurations. With the direct reader enabled, [the comparison](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/scripts/check_art.py) renders the built-ins, approved SVGs, reference .fig, PNG and SVG sets, alternate drawings and edited goblin. A useful future addition would be a downloadable before-and-after contact sheet for each design review.
 
 ### 8.4 Shipped · state shapes
 
-The [visibility test](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/tests/visibility.cpp) compares Searching with Hunting in a region around each projected monster. Across 100 seeds per size and resolution, [all 6,000 placements](https://github.com/LeEz1219/MazeRunner/blob/c7fb3d9414fee2111b13a907b5e7dd5b28628bc8/validation/vision.log) produced changed pixels at 1280 × 960 and 1920 × 1080 on the three standard presets. This measures pixel differences. A designer should still check whether a player can identify the meaning of each mark at a glance.
+The [visibility test](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/tests/visibility.cpp) compares Searching with Hunting in a region around each projected monster. Across 100 seeds per size and resolution, [all 6,000 placements](https://github.com/LeEz1219/MazeRunner/blob/c26d69e9c053ceff5fc3d155f334ee46727acddc/validation/vision.log) produced changed pixels at 1280 × 960 and 1920 × 1080 on the three standard presets. This measures pixel differences. A designer should still check whether a player can identify the meaning of each mark at a glance.
